@@ -9,8 +9,8 @@
      print(t,'sha256-'+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode())
      for t in ('style','script') for m in re.findall('<'+t+'>(.*?)</'+t+'>',h,re.S)]" -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';
-  script-src 'sha256-CNi4VCRtEKNS1N7y7mPUmxnIVZaUajroQBssxv7fLJA=';
-  style-src 'sha256-3mUXQbDqEmCdYt7N/x8Tk+w8A/WH1FBPsup2p6DKhr8=';
+  script-src 'sha256-QYgMEoFHQt3sePVt8UsMvL7yVxfmvw6e+f+vLLH4Pu4=';
+  style-src 'sha256-gb6oGB1+/KeVBsQWCbcwzmly6nejwS9SLNuA13Nz1Cs=';
   font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -64,7 +64,7 @@
     --emblem-green: #4B9E37;
     --lettering: #1D4ED8;
 
-    /* the serpent that becomes the emblem's green arm as the page opens, and is never in the still emblem */
+    /* the serpent's own, never in the still emblem */
     --serpent-eye: #FFFFFF;
     --serpent-tongue: #D6365C;
 
@@ -353,10 +353,10 @@
     position: absolute; inset: 0 0 auto; z-index: 2; padding-top: var(--bar-rest);
     background: var(--dawn); color: var(--ink);
   }
-  /* one pixel into the bar, or a line shows between them on a screen that divides its pixels */
+  /* one pixel into the bar, or a line shows between them on a screen that divides its pixels; behind the serpent */
   .top::after {
     content: ""; position: absolute; inset: calc(100% - 1px) 0 auto; height: var(--near);
-    background: linear-gradient(var(--dawn), transparent); pointer-events: none;
+    background: linear-gradient(var(--dawn), transparent); pointer-events: none; z-index: -1;
   }
   .top.at-rest, .top.at-rest::after { background: none; }
   .top .column { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); }
@@ -417,10 +417,10 @@
   .logo :is(.left-arm, .standing-arm) { stroke: var(--lettering); }
   .logo :is([href="#way"], .standing-arm, .one-eye, .two-eyes, .tongue) { opacity: 0; }
 
-  /* THE SERPENT. Once, as the page opens, a small green serpent crawls under the name, climbs the V, looks at the
-     visitor and curls up as the V's right arm. Until it has climbed, the V stands whole in blue, so that the name can
-     always be read. The rules above are the emblem at rest, with nothing of the serpent to be seen: all there ever is
-     on paper, and for people who ask their device for less motion.
+  /* THE SERPENT. As the page opens, and at each press on the name, a small green serpent crawls under it, climbs the V,
+     looks at the visitor and curls up as the V's right arm. Until it has climbed, the V stands whole in blue, so that
+     the name can always be read. The rules above are the emblem at rest, with nothing of the serpent to be seen: all
+     there ever is on paper, and where less motion is asked for, until the name is pressed.
 
      Its path is in two pieces, so that the second can be the emblem's own right arm: #way, 220.1 long (196.5 under the
      name and 23.7 in the turn up, each rounded), then #arm, 91.9. The numbers below are places along the two as one,
@@ -431,8 +431,7 @@
      to the end. The one eye is a dash of no length, 2 to 3 behind the head. If either piece changes, work these numbers
      out again from its new length. */
 
-  /* one clock for every move: how long, the wait before it, and the first moment held through the wait; after the end
-     the plain rules hold again */
+  /* one clock for every move: how long, the wait before it, and the first moment held through the wait */
   .logo { --opening: 3.75s .3s backwards; }
   .logo .serpent { transform-origin: 23.4px 54.6px; }
   .logo [href="#way"] { --starts-at: 0px; }
@@ -442,13 +441,14 @@
   .logo .head { transform: translate(56.95px, 15.5px) rotate(70deg); }
   .logo .two-eyes { fill: var(--serpent-eye); }
   .logo .tongue { stroke: var(--serpent-tongue); stroke-width: 1.5; }
-  @media (prefers-reduced-motion: no-preference) {
-    .logo .standing-arm { animation: stand var(--opening); }
-    .logo .serpent { animation: sway var(--opening); }
-    .logo .line { animation: slither var(--opening); }
-    .logo .one-eye { animation: ride var(--opening); }
-    .logo .two-eyes { animation: look var(--opening); }
-    .logo .tongue { animation: taste var(--opening); }
+  .logo .standing-arm { animation: stand var(--opening); }
+  .logo .serpent { animation: sway var(--opening); }
+  .logo .line { animation: slither var(--opening); }
+  .logo .one-eye { animation: ride var(--opening); }
+  .logo .two-eyes { animation: look var(--opening); }
+  .logo .tongue { animation: taste var(--opening); }
+  @media (prefers-reduced-motion: reduce) {
+    .logo:not(.pressed) * { animation: none; }
   }
   /* The line, and the eye that rides on it, share their stops and their curves: the crawl to 34%, the climb to 58.3%.
      The climb's curve begins at the speed the crawl's ends with, so that nothing pauses between them. The curves are
@@ -1400,8 +1400,8 @@
       <h3>What to expect</h3>
       <ul>
         <li>One thing moves on its own: each time the page opens, a small green serpent crawls under our name and curls
-          up as the green arm of the V, once, in about four seconds. If your device asks for less motion, it never
-          appears. Nothing flashes, and nothing plays a sound.</li>
+          up as the green arm of the V, in about four seconds. If your device asks for less motion, it stays away.
+          With JavaScript on, a press on our name always brings it out. Nothing flashes, and nothing plays a sound.</li>
         <li>Every picture of Voluta has a text description of what it shows. The drawings of the coast, and the serpent,
           are decoration, and are hidden from screen readers.</li>
         <li>Each “More about” line, and each question, opens with a press, by mouse, touch or keyboard.</li>
@@ -1499,6 +1499,15 @@
   const showGround = () => bar.classList.toggle('at-rest', scrollY <= 0);
   addEventListener('scroll', showGround, { passive: true });
   showGround();
+
+  // Every press on the name sends the serpent out again, also where less motion is asked for.
+  // A drawing put back in its place begins anew.
+  const logo = document.querySelector('.logo');
+  const drawing = logo.querySelector('svg');
+  logo.addEventListener('click', () => {
+    logo.classList.add('pressed');
+    drawing.replaceWith(drawing);
+  });
 
   // What the Tab key comes to is never left under the top bar, as Safari would leave it.
   addEventListener('keyup', ({ key }) => {
