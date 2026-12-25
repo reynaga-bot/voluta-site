@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 900" width="780" height="900">
+  <!-- Day and night are two files with the same shapes: only the colors, sun, moon and stars differ. Change both, and
+       the -phone cuts. -->
+  <!-- The last of the sun, six lamps lit, a boat coming in. -->
+  <style>
+    .bird { fill: #D9A9A0 }
+    .sky-1 { fill: #322E5C }
+    .sky-2 { fill: #463664 }
+    .sky-3 { fill: #66426B }
+    .sky-4 { fill: #A0596E }
+    .sky-5 { fill: #DC7F67 }
+    .cloud { fill: #5A4470 }
+    .sun { fill: #FFD08A }
+    .range-far { fill: #7A4F71 }
+    .range { fill: #4B3C66 }
+    .sea-1 { fill: #A3647A }
+    .sea-2 { fill: #6E517A }
+    .sea-3 { fill: #464475 }
+    .sea-4 { fill: #2D355F }
+    .swell { fill: none; stroke: #A9819A; stroke-width: 4; stroke-linecap: round }
+    .glitter { fill: #FFC98C }
+    .pile-far { fill: #3A3866 }
+    .pile { fill: #1B2045 }
+    .deck { fill: #1B2045 }
+    .deck-edge { fill: #8E5C72 }
+    .hut { fill: #33305A }
+    .hut-lit { fill: #B76B6B }
+    .window { fill: #FFC45C }
+    .hut-roof { fill: #232650 }
+    .lamp-post { fill: #1B2045 }
+    .halo { fill: #FFC98C; opacity: .28 }
+    .lamp { fill: #FFE7AE }
+    .lamp-light { fill: none; stroke: #FFC45C; stroke-width: 5; stroke-linecap: round }
+    .foam { fill: #B88AA0 }
+    .hull { fill: #1B2045 }
+    .hull-band { fill: #C96F66 }
+    .cabin { fill: #E9C9B4 }
+    .cabin-shade { fill: #A98294 }
+    .mast { fill: none; stroke: #1B2045; stroke-width: 5; stroke-linecap: round }
+    .rigging { fill: none; stroke: #1B2045; stroke-width: 2; stroke-linecap: round }
+    .field { fill: #272650 }
+  </style>
+  <defs>
+    <!-- The cypress, the pelican and the clinic are drawn alike wherever they stand, because a picture may load no
+         other file: change one, change all. Only on the path is the clinic's door open. -->
+    <g id="pelican">
+      <path class="bird" d="M0 0 C6 -5 13 -4 18 2 C20 .4 22 .4 24 1.6 C29 -3.4 36 -4.4 43 -.4 C36 -.4 31
+        1.6 28 5.6 C30 6.6 34 6.4 36 8 C31 9.2 26 8.8 22 6.8 C18 6.2 17 5 16 4 C11 -1 6 -1.6 0 0 Z"/>
+    </g>
+  </defs>
+  <g id="sky">
+    <rect class="sky-1" x="0" y="0" width="780" height="560"/>
+    <path class="sky-2" d="M0 214 C31 218 120 237 185 238 S322 220 390 220 S530 240 595 240 S749 225 780
+      222 V560 H0 Z"/>
+    <path class="sky-3" d="M0 324 C31 327 120 343 185 344 S322 327 390 328 S530 347 595 348 S749 335 780
+      332 V560 H0 Z"/>
+    <path class="sky-4" d="M0 420 C32 423 128 438 195 438 S333 422 400 422 S531 439 595 440 S749 428 780
+      426 V560 H0 Z"/>
+    <path class="sky-5" d="M0 496 C32 498 128 510 195 510 S333 498 400 498 S531 511 595 512 S749 504 780
+      502 V560 H0 Z"/>
+    <path class="cloud" d="M419 258 C433 255 471 244 500 243 S560 249 590 247 S653 234 679 233 S738 237
+      750 238 A4 4 0 0 1 750 246 C738 246 707 244 681 247 S621 263 590 265 S529 257 500 257 S434 265 421
+      266 A4 4 0 0 1 419 258 Z"/>
+  </g>
+  <g id="sun">
+    <circle class="sun" cx="150" cy="570" r="62"/>
+  </g>
+  <g id="far-coast">
+    <path class="range-far" d="M330 556 C345 553 392 545 420 540 S472 532 500 524 S560 498 590 490 S648
+      484 680 476 S763 446 780 440 V562 H330 Z"/>
+    <path class="range" d="M470 558 C485 556 532 551 560 544 S615 524 640 518 S687 515 710 508 S768 483
+      780 478 V562 H470 Z"/>
+  </g>
+  <g id="sea">
+    <rect class="sea-1" x="0" y="556" width="780" height="220"/>
+    <path class="sea-2" d="M0 584 C24 583 89 575 146 576 S268 588 341 588 S512 577 585 576 S748 583 780
+      584 V900 H0 Z"/>
+    <path class="sea-3" d="M0 634 C26 632 98 621 156 622 S280 638 351 638 S514 623 585 622 S748 630 780
+      632 V900 H0 Z"/>
+    <path class="sea-4" d="M0 712 C26 710 98 697 156 698 S280 716 351 716 S514 697 585 696 S748 708 780
+      710 V900 H0 Z"/>
+    <path class="swell" d="M40 700 Q115 693 190 700 M250 790 Q335 783 420 790"/>
+  </g>
+  <g id="light-on-the-water">
+    <path class="glitter" d="M95 562 C107 560 192 561 205 562 C217 563 191 568 194 569 C196 571 221 572 222
+      573 C223 574 196 576 198 578 C201 579 240 584 240 586 C240 589 199 592 198 593 C198 595 225 599 233 600
+      C240 602 263 605 259 606 C255 608 208 612 205 614 C201 616 225 622 234 624 C244 626 282 628 279 630 C277
+      632 218 636 214 639 C210 642 239 649 248 652 C258 655 293 657 289 660 C285 662 237 668 220 670 C204 672
+      179 677 166 677 C152 678 135 677 119 674 C102 672 42 666 39 663 C37 660 97 656 99 652 C100 649 47 639 49
+      636 C50 633 108 630 109 627 C111 624 58 615 58 612 C58 609 109 606 111 603 C113 600 71 595 72 592 C73
+      589 113 585 116 581 C119 578 84 564 95 562 Z M41 694 C45 694 57 693 68 692 C78 692 92 692 103 692 C115
+      692 126 692 138 692 C149 692 160 692 173 693 C187 694 204 694 216 695 C230 695 246 697 251 697 C257 697
+      257 697 251 697 C246 696 230 693 217 692 C204 689 187 687 173 686 C160 684 149 684 138 684 C126 684 115
+      683 103 684 C92 685 77 687 67 689 C57 691 45 693 41 694 C36 694 36 694 41 694 Z M-6 719 C-1 719 11 719
+      21 718 C32 718 45 717 56 717 C68 717 81 717 92 717 C102 717 114 716 119 716 C123 716 123 717 119 716
+      C114 715 102 712 92 711 C81 710 68 709 56 709 C45 709 31 711 21 713 C10 714 -1 718 -6 719 C-11 720 -11
+      719 -6 719 Z M173 714 C178 714 190 714 201 714 C211 714 223 712 236 712 C248 712 263 713 275 713 C286
+      713 301 713 306 713 C311 713 311 714 306 713 C301 712 286 709 275 708 C263 706 248 705 236 705 C223 705
+      210 707 200 709 C190 710 178 714 173 714 C169 715 169 714 173 714 Z M56 741 C62 741 77 740 90 740 C103
+      739 119 737 134 737 C150 737 168 739 182 740 C196 740 214 741 220 741 C226 741 226 743 220 741 C214 740
+      197 736 183 734 C168 732 150 730 134 730 C119 730 102 732 90 734 C77 736 62 740 56 741 C51 743 51 741 56
+      741 Z"/>
+  </g>
+  <g id="birds">
+    <use href="#pelican" transform="translate(250 420) scale(0.8)"/>
+    <use href="#pelican" transform="translate(292 404) scale(0.76)"/>
+    <use href="#pelican" transform="translate(330 398) scale(0.72)"/>
+  </g>
+  <g id="pier">
+    <rect class="pile-far" x="368" y="530" width="5" height="81" rx="3"/>
+    <rect class="pile-far" x="406" y="532" width="6" height="87" rx="3"/>
+    <rect class="pile-far" x="447" y="535" width="6" height="94" rx="3"/>
+    <rect class="pile-far" x="490" y="538" width="6" height="103" rx="3"/>
+    <rect class="pile-far" x="535" y="541" width="6" height="114" rx="3"/>
+    <rect class="pile-far" x="584" y="544" width="7" height="127" rx="3"/>
+    <rect class="pile-far" x="635" y="548" width="7" height="141" rx="3"/>
+    <rect class="pile-far" x="689" y="551" width="7" height="157" rx="3"/>
+    <rect class="pile-far" x="746" y="555" width="8" height="176" rx="3"/>
+    <rect class="pile-far" x="807" y="559" width="8" height="196" rx="3"/>
+    <rect class="pile" x="352" y="530" width="8" height="83" rx="4"/>
+    <rect class="pile" x="389" y="532" width="8" height="90" rx="4"/>
+    <rect class="pile" x="429" y="535" width="8" height="99" rx="4"/>
+    <rect class="pile" x="471" y="538" width="9" height="110" rx="4"/>
+    <rect class="pile" x="516" y="541" width="9" height="123" rx="4"/>
+    <rect class="pile" x="563" y="544" width="10" height="138" rx="4"/>
+    <rect class="pile" x="613" y="548" width="10" height="155" rx="4"/>
+    <rect class="pile" x="666" y="551" width="11" height="175" rx="4"/>
+    <rect class="pile" x="722" y="555" width="11" height="197" rx="4"/>
+    <rect class="pile" x="781" y="559" width="12" height="222" rx="4"/>
+    <path class="deck" d="M336 520 L820 554 V584 L336 536 Q326 528 336 520 Z"/>
+    <path class="deck-edge" d="M334 519 L820 552 V559 L334 523 Z"/>
+  </g>
+  <g id="hut" transform="translate(340 520) scale(0.74)">
+    <rect class="hut" x="0" y="-46" width="78" height="46" rx="4"/>
+    <rect class="hut-lit" x="0" y="-46" width="26" height="46" rx="4"/>
+    <rect class="window" x="36" y="-34" width="13" height="16" rx="3"/>
+    <rect class="window" x="56" y="-34" width="13" height="16" rx="3"/>
+    <path class="hut-roof" d="M-9 -45 C-2 -62 10 -71 24 -72 H54 C68 -71 80 -62 87 -45 Q88 -41 83 -41 H-5
+      Q-10 -41 -9 -45 Z"/>
+  </g>
+  <!-- One lamp for each of the office's six logs. -->
+  <g id="six-lamps">
+    <rect class="lamp-post" x="422.2" y="461" width="3.6" height="68" rx="2"/>
+    <circle class="halo" cx="424" cy="457" r="17"/>
+    <circle class="lamp" cx="424" cy="457" r="6.4"/>
+    <rect class="lamp-post" x="474.1" y="459" width="3.8" height="73" rx="2"/>
+    <circle class="halo" cx="476" cy="455" r="18"/>
+    <circle class="lamp" cx="476" cy="455" r="6.9"/>
+    <rect class="lamp-post" x="532.9" y="458" width="4.1" height="78" rx="2"/>
+    <circle class="halo" cx="535" cy="454" r="20"/>
+    <circle class="lamp" cx="535" cy="454" r="7.5"/>
+    <rect class="lamp-post" x="598.8" y="457" width="4.5" height="84" rx="2"/>
+    <circle class="halo" cx="601" cy="453" r="22"/>
+    <circle class="lamp" cx="601" cy="453" r="8.1"/>
+    <rect class="lamp-post" x="671.6" y="455" width="4.9" height="91" rx="2"/>
+    <circle class="halo" cx="674" cy="451" r="23"/>
+    <circle class="lamp" cx="674" cy="451" r="8.7"/>
+    <rect class="lamp-post" x="747.4" y="453" width="5.2" height="98" rx="2"/>
+    <circle class="halo" cx="750" cy="449" r="25"/>
+    <circle class="lamp" cx="750" cy="449" r="9.4"/>
+    <path class="lamp-light" d="M409.7 640 H436.9 M416.8 656 H432.6 M412.5 672 H426.9 M460.6 657 H489.8
+      M468.3 673 H485.2 M463.7 689 H479.1 M518.4 679 H549.9 M526.7 695 H545 M521.7 711 H538.3 M583.1 706
+      H617.1 M592 722 H611.8 M586.7 738 H604.6 M654.6 738 H691.5 M664.3 754 H685.7 M658.5 770 H677.9
+      M729 773 H768.9 M739.5 789 H762.6 M733.2 805 H754.2"/>
+  </g>
+  <g id="wake">
+    <path class="foam" d="M130 711 C143 712 182 715 210 714 S285 709 300 708 A1 1 0 0 1 300 710 C285 712
+      238 719 210 720 S143 714 130 713 A1 1 0 0 1 130 711 Z"/>
+  </g>
+  <g id="boat" transform="translate(228 690) scale(0.8)">
+    <path class="hull" d="M-74 -26 C-40 -18 20 -20 70 -44 C66 -14 54 12 42 22 H-56 C-68 12 -74 -6 -74
+      -26 Z"/>
+    <path class="hull-band" d="M-73 -15 C-40 -8 22 -9 66 -31 L64 -24 C20 -2 -40 -1 -72 -8 Z"/>
+    <rect class="cabin" x="-46" y="-66" width="50" height="46" rx="6"/>
+    <path class="cabin-shade" d="M-12 -66 H-2 Q4 -66 4 -60 V-20 H-12 Z"/>
+    <rect class="window" x="-39" y="-56" width="20" height="15" rx="4"/>
+    <path class="hull" d="M-52 -70 H12 Q16 -70 16 -66 V-62 H-56 V-66 Q-56 -70 -52 -70 Z"/>
+    <path class="mast" d="M24 -28 V-120"/>
+    <path class="rigging" d="M24 -114 L66 -44 M24 -114 L-44 -68"/>
+    <circle class="halo" cx="24" cy="-122" r="20"/>
+    <circle class="lamp" cx="24" cy="-122" r="7"/>
+  </g>
+  <g id="foot">
+    <path class="field" d="M0 842 C21 840 81 829 127 830 S221 849 273 850 S382 836 439 836 S557 852 614
+      852 S752 840 780 838 V900 H0 Z"/>
+  </g>
+</svg>
