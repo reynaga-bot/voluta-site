@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 260" width="1600" height="260">
+  <!-- Day and night are two files with the same shapes: only the colors differ. Change both. -->
+  <!-- Grass and poppies along the foot of the clinic's meadow. -->
+  <style>
+    .back { fill: #1F5B42 }
+    .front { fill: #2A6C47 }
+    .blade { fill: #3F8344 }
+    .blade-lit { fill: #A3B94F }
+    .stem { fill: none; stroke: #5E9457; stroke-width: 3; stroke-linecap: round }
+    .poppy { fill: #F08A2C }
+    .petal { fill: #FFAE4A }
+  </style>
+  <defs>
+    <g id="grass">
+      <path class="blade" d="M-6 2 C-8 -18 -18 -38 -30 -50 C-14 -42 -2 -20 0 2 Z M0 2 C0 -28 4 -54 12 -72 C14 -50
+        12 -20 7 2 Z M8 2 C12 -18 24 -36 40 -44 C28 -32 18 -16 14 2 Z"/>
+      <path class="blade-lit" d="M-2 2 C-4 -24 -8 -44 -14 -60 C-4 -46 3 -22 4 2 Z M5 2 C8 -22 16 -40 26 -54 C20 -36
+        14 -16 10 2 Z"/>
+    </g>
+    <g id="flower">
+      <path class="stem" d="M0 -44 C4 -30 -3 -14 0 2"/>
+      <path class="poppy" d="M-15 -62 C-16 -50 -9 -42 0 -42 C9 -42 16 -50 15 -62 C10 -58 5 -60 0
+        -65 C-5 -60 -10 -58 -15 -62 Z"/>
+      <path class="petal" d="M-7 -58 C-8 -49 -4 -43 0 -42 C4 -43 8 -49 7 -58 Q0 -64 -7 -58 Z"/>
+    </g>
+  </defs>
+  <g id="far-rise">
+    <use href="#grass" transform="translate(62 147) scale(0.8)"/>
+    <use href="#grass" transform="translate(196 124) scale(-1 1)"/>
+    <use href="#grass" transform="translate(318 134) scale(0.75)"/>
+    <use href="#grass" transform="translate(452 145) scale(-0.7 0.7)"/>
+    <use href="#grass" transform="translate(1040 142) scale(0.75)"/>
+    <use href="#grass" transform="translate(1176 122) scale(-1 1)"/>
+    <use href="#grass" transform="translate(1262 124) scale(0.85)"/>
+    <use href="#grass" transform="translate(1402 132) scale(-0.95 0.95)"/>
+    <use href="#grass" transform="translate(1530 144) scale(0.8)"/>
+    <use href="#flower" transform="translate(120 135) scale(0.7)"/>
+    <use href="#flower" transform="translate(158 127) scale(-0.8 0.8)"/>
+    <use href="#flower" transform="translate(246 126) scale(0.72)"/>
+    <use href="#flower" transform="translate(1118 128) scale(-0.74 0.74)"/>
+    <use href="#flower" transform="translate(1216 122) scale(0.8)"/>
+    <use href="#flower" transform="translate(1330 129) scale(-0.72 0.72)"/>
+    <use href="#flower" transform="translate(1352 130) scale(0.82)"/>
+    <use href="#flower" transform="translate(1466 135) scale(-0.75 0.75)"/>
+    <path class="back" d="M0 150 C33 145 128 122 200 120 S350 133 430 140 S597 162 680 164 S845 158 930 150 S1108 122
+      1190 118 S1352 123 1420 128 S1570 143 1600 146 V260 H0 Z"/>
+  </g>
+  <g id="near-rise">
+    <use href="#grass" transform="translate(28 191) scale(1.05)"/>
+    <use href="#grass" transform="translate(118 197) scale(-0.85 0.85)"/>
+    <use href="#grass" transform="translate(262 194) scale(1.1)"/>
+    <use href="#grass" transform="translate(384 180) scale(-0.8 0.8)"/>
+    <use href="#grass" transform="translate(560 190) scale(0.7)"/>
+    <use href="#grass" transform="translate(742 199) scale(-0.75 0.75)"/>
+    <use href="#grass" transform="translate(902 207) scale(0.7)"/>
+    <use href="#grass" transform="translate(1010 195) scale(-0.8 0.8)"/>
+    <use href="#grass" transform="translate(1106 184) scale(1.05)"/>
+    <use href="#grass" transform="translate(1244 179) scale(-0.9 0.9)"/>
+    <use href="#grass" transform="translate(1338 174) scale(1.15)"/>
+    <use href="#grass" transform="translate(1468 182) scale(-0.95 0.95)"/>
+    <use href="#grass" transform="translate(1572 191) scale(1.1)"/>
+    <use href="#flower" transform="translate(70 193)"/>
+    <use href="#flower" transform="translate(92 195) scale(-0.86 0.86)"/>
+    <use href="#flower" transform="translate(176 200) scale(1.05)"/>
+    <use href="#flower" transform="translate(212 199) scale(-0.88 0.88)"/>
+    <use href="#flower" transform="translate(306 188)"/>
+    <use href="#flower" transform="translate(336 184) scale(-0.82 0.82)"/>
+    <use href="#flower" transform="translate(470 183) scale(0.85)"/>
+    <use href="#flower" transform="translate(640 194) scale(-0.8 0.8)"/>
+    <use href="#flower" transform="translate(664 194) scale(0.7)"/>
+    <use href="#flower" transform="translate(828 206) scale(-0.75 0.75)"/>
+    <use href="#flower" transform="translate(960 202) scale(0.82)"/>
+    <use href="#flower" transform="translate(1062 188) scale(-1 1)"/>
+    <use href="#flower" transform="translate(1080 186) scale(0.84)"/>
+    <use href="#flower" transform="translate(1166 183) scale(-1.05 1.05)"/>
+    <use href="#flower" transform="translate(1202 181) scale(0.86)"/>
+    <use href="#flower" transform="translate(1290 176) scale(-1 1)"/>
+    <use href="#flower" transform="translate(1396 175) scale(1.05)"/>
+    <use href="#flower" transform="translate(1422 177) scale(-0.88 0.88)"/>
+    <use href="#flower" transform="translate(1510 186)"/>
+    <use href="#flower" transform="translate(1540 189) scale(-0.84 0.84)"/>
+    <path class="front" d="M0 186 C30 188 113 198 180 196 S323 177 400 176 S560 185 640 190 S800 206 880 204 S1040 186
+      1120 180 S1280 169 1360 170 S1560 185 1600 188 V260 H0 Z"/>
+  </g>
+</svg>
