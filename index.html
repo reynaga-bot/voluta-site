@@ -9,8 +9,8 @@
      print(t,'sha256-'+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode())
      for t in ('style','script') for m in re.findall('<'+t+'>(.*?)</'+t+'>',h,re.S)]" -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';
-  script-src 'sha256-v33SgUK6Cn31RqAXTLbifNtgMbn9ZPKTCBLlP1ad3/I=';
-  style-src 'sha256-5xjhFa2Rc1Py28DZHRchOQ40IMA0u80A06ZTe9ZdgN0=';
+  script-src 'sha256-CNi4VCRtEKNS1N7y7mPUmxnIVZaUajroQBssxv7fLJA=';
+  style-src 'sha256-3mUXQbDqEmCdYt7N/x8Tk+w8A/WH1FBPsup2p6DKhr8=';
   font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -82,15 +82,15 @@
     --pale-installed: #8FD6AE;
     --gold: #FFD596;
 
-    /* The grounds, dawn to dusk. Each is also in its drawing, as --board and --window are, and --dawn in the
-       theme-color lines above. 404.html keeps its own --ink, --dawn, --button, --button-over and --on-button. Change
-       them together. */
+    /* The grounds, dawn to dusk. Each but --mid-morning is also in its drawing, as --board and --window are, and --dawn
+       in the theme-color lines above. 404.html keeps its own --ink, --dawn, --button, --button-over and --on-button.
+       Change them together. */
     --dawn: #C8D5F1;
     --sunrise: #B9D9E8;
     --field: #0F3A2C;
     --morning: #C6E1EA;
     --meadow: #184F3A;
-    --noon: #BFE1EC;
+    --mid-morning: #BFE1EC;
     --sand: #F7EBD2;
     --sundown: #322E5C;
     --evening: #272650;
@@ -139,8 +139,8 @@
     --type-sign: clamp(.875rem, 4.3cqw, 1.75rem);
     --type-sign-in-a-row: clamp(min(1rem, 2.6cqw), 1.34cqw, 2rem);
 
-    /* spaces, the top bar's height (it grows with the reader's letters, so that the name never stands on the headline),
-       and the widest a line of the page gets */
+    /* Spaces, the top bar, and the widest a line of the page gets. The bar, the sky over it that scrolls away, and the
+       room the first words keep for both grow with the reader's letters. */
     --side: clamp(20px, 5.2vw, 68px);
     --tight: 6px;
     --near: 12px;
@@ -148,7 +148,9 @@
     --apart: 24px;
     --far: 48px;
     --between: clamp(64px, 8vw, 120px);
-    --top-bar: 6rem;
+    --bar: 4rem;
+    --bar-rest: 1rem;
+    --under-bar: 6rem;
     --page: 77.5rem;
     --round: 10px;
     /* half a button's height, so its ends are round; a button of two lines still keeps every letter on it */
@@ -177,7 +179,7 @@
       --field: #081E1F;
       --morning: #10233C;
       --meadow: #0B2A2A;
-      --noon: #0F2138;
+      --mid-morning: #0F2138;
       --sand: #1A2C3B;
       --sundown: #0E1330;
       --evening: #0B112A;
@@ -261,11 +263,15 @@
   img { display: block; width: 100%; height: auto; }
   a { color: var(--link); text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--words); outline-offset: 3px; border-radius: 3px; }
+  :focus-visible {
+    outline: 3px solid var(--words); outline-offset: 3px; border-radius: 3px;
+    scroll-margin-block: var(--near); /* its ring keeps clear of the top bar and of the window's foot */
+  }
+  label :focus-visible { scroll-margin-top: var(--far); } /* and a field's name is seen above it */
   .column { width: min(var(--page), 100% - 2 * var(--side)); margin-inline: auto; }
   .lead { font-size: var(--type-lead); line-height: 1.45; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .skip { position: absolute; left: var(--side); top: -100px; z-index: 2; }
+  .skip { position: absolute; left: var(--side); top: -100px; z-index: 3; }
   .skip:focus { top: var(--near); }
   .button {
     display: inline-flex; align-items: center; justify-content: center;
@@ -331,31 +337,47 @@
   /* what a screen reader hears when it changes: empty, it stays where its words will be heard, but takes no room */
   [role="status"]:empty { position: absolute; }
 
-  /* A STOP OF THE DAY: the clock and who is working, then what happens and, at some, a whole window of
-     Voluta */
+  /* A STOP OF THE DAY: who is working, then what happens and, at some, a whole window of Voluta. It bears no hour, so
+     that one can be added anywhere. */
   .stop { position: relative; z-index: 1; display: grid; gap: var(--apart); padding-block: var(--between); }
   /* a drawing's sky starts plain, so the words above it may stand in it */
   .stop + :is(.scene, .path) { margin-top: max(-6vw, -84px); }
   /* at the arch and the pier it stays plain for longer, so on a phone these two come up nearer to the words */
   :is(.back-office, .sundown) .stop + .scene { margin-top: max(-22vw, -84px); }
-  .clock { font-size: var(--type-place); line-height: 1.06; letter-spacing: -.02em; }
-  .who {
-    display: block; margin-top: var(--near); color: var(--quiet); font-size: var(--type-note); line-height: 1.35;
-    letter-spacing: 0;
-  }
+  .who { color: var(--quiet); font-size: var(--type-lead); line-height: 1.35; }
   .tell { display: grid; gap: var(--step); align-content: start; justify-items: start; }
 
-  /* THE TOP, over the first scene's sky. The places are one list: a slip that opens in a narrow window, a row in a
-     wide one. */
-  .top { position: absolute; inset: 0 0 auto; z-index: 1; color: var(--ink); }
-  .top .column { display: flex; align-items: center; justify-content: space-between; min-height: var(--top-bar); }
+  /* THE TOP BAR goes with the reader down the page. Its ground is the first sky's own color and fades out at its foot,
+     so at the very top only the sky is seen. The places are one list: a slip that opens, or a row in a wide window. */
+  .top {
+    position: absolute; inset: 0 0 auto; z-index: 2; padding-top: var(--bar-rest);
+    background: var(--dawn); color: var(--ink);
+  }
+  /* one pixel into the bar, or a line shows between them on a screen that divides its pixels */
+  .top::after {
+    content: ""; position: absolute; inset: calc(100% - 1px) 0 auto; height: var(--near);
+    background: linear-gradient(var(--dawn), transparent); pointer-events: none;
+  }
+  .top.at-rest, .top.at-rest::after { background: none; }
+  .top .column { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); }
+  /* In a very low window it stays behind, or it would cover too much. What a link leads to stops under it, but for the
+     sunrise, whose coast must land where the dawn's stood. */
+  @media screen and (min-height: 20em) {
+    html { scroll-padding-top: var(--bar); }
+    .sunrise { scroll-margin-top: calc(-1 * var(--bar)); }
+    .top {
+      position: sticky; top: calc(-1 * var(--bar-rest)); margin-bottom: calc(-1 * (var(--bar-rest) + var(--bar)));
+    }
+    .top :focus-visible { scroll-margin-top: calc(-1 * var(--bar)); }
+  }
   .menu-button {
     min-height: 48px; padding: 8px 20px; border: 2px solid; border-radius: var(--pill);
     background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
   }
   .menu {
-    position: absolute; inset: calc(var(--top-bar) - var(--near)) var(--side) auto; width: auto; margin: 0;
-    padding: var(--near) var(--apart) var(--near) var(--step); overflow: visible;
+    position: fixed; inset: calc(var(--bar-rest) + var(--bar)) var(--side) auto; width: auto; margin: 0;
+    max-height: calc(100dvh - var(--bar-rest) - var(--bar) - var(--near));
+    padding: var(--near) var(--apart) var(--near) var(--step); overflow: auto;
     border: 0; border-radius: var(--round); background: var(--form); color: var(--ink);
     box-shadow: var(--slip-shadow);
   }
@@ -364,18 +386,22 @@
     color: inherit; font-weight: 600; text-decoration: none;
   }
   .menu a:hover { text-decoration: underline; }
+  /* two columns on a phone held sideways, so that every place is seen */
+  @media (min-width: 28em) and (max-height: 26em) {
+    .menu:popover-open { display: grid; grid-template-columns: auto auto; column-gap: var(--apart); }
+  }
   .menu svg {
     width: 22px; height: 22px;
     fill: none; stroke: var(--lettering); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
   }
   /* a browser too old for a list that opens has it in the open, above the first scene */
   @supports not selector(:popover-open) {
-    .top { position: static; background: var(--dawn); }
+    .top, .top.at-rest { position: relative; top: 0; margin: 0; background: var(--dawn); }
     .top .column { flex-wrap: wrap; }
     .menu-button { display: none; }
     .menu {
-      position: static; display: flex; flex-wrap: wrap; gap: 0 var(--apart); padding: 0; background: none;
-      box-shadow: none;
+      position: static; display: flex; flex-wrap: wrap; gap: 0 var(--apart); padding: 0; overflow: visible;
+      background: none; box-shadow: none;
     }
   }
   .logo {
@@ -490,7 +516,7 @@
   /* On a phone the drawing lies whole at the foot, and its own sky color goes on above it: the words end in the part of
      its sky that is kept empty for them. */
   .poster .scene img { position: absolute; inset: auto 0 0; }
-  .poster .column { position: relative; padding-block: calc(var(--top-bar) + 8px) 106vw; }
+  .poster .column { position: relative; padding-block: calc(var(--under-bar) + 8px) 106vw; }
   .poster :is(h1, h2) { font-size: var(--type-poster); line-height: 1.02; letter-spacing: -.035em; }
   .poster :is(h1, h2) span { display: block; }
   .sunrise h2 { font-size: var(--type-sunrise); }
@@ -498,10 +524,8 @@
   /* a little smaller on a phone, so that the two stand side by side */
   .buttons { display: flex; flex-wrap: wrap; gap: var(--near); margin-top: var(--step); font-size: var(--type-note); }
   .in-development { margin-top: var(--near); }
-  /* On a phone only: the sunrise keeps no room for the top bar it does not have, so its sky is not left empty over the
-     words, and the two buttons, which may stand one under the other, are of one length. */
+  /* on a phone only: the two buttons, which may stand one under the other, are of one length */
   @media (max-width: 43.75em) {
-    .sunrise .column { padding-top: var(--between); }
     .buttons .button { flex: 1 1 auto; }
     .slip { max-width: 500px; } /* a phone's window of Voluta is never drawn much larger than on a phone */
   }
@@ -519,6 +543,8 @@
   /* after the huddle the next stop stands on the same ground and brings its own space above it */
   .morning.rise .stop { padding-bottom: 0; }
   .morning:not(.rise) .stop { padding-bottom: var(--far); }
+  /* a link to it leaves the shadow of the huddle's picture behind the top bar */
+  .morning:not(.rise) { scroll-margin-top: calc(-1 * var(--far) + var(--near)); }
   /* The words stand on the six boards of the drawing, so they are measured in hundredths of its width (cqw). Each
      brings its board's color, so that words set larger by the reader still have a board under them. */
   .path { position: relative; container-type: inline-size; }
@@ -545,7 +571,7 @@
   .exam-room { background: var(--sand); }
 
   /* THE AI: its words in Voluta wear this tint */
-  .scribe { background: var(--noon); }
+  .scribe { background: var(--mid-morning); }
   /* room for the tint between two lines, so that it covers no letter of the next one */
   .scribe h2 { line-height: 1.32; }
   mark {
@@ -554,9 +580,7 @@
   }
   .nevers { font-weight: 600; }
 
-  /* NOON, then the results that came in */
-  .noon { background: var(--noon); }
-  .noon .stop { padding-block: 0 var(--far); }
+  /* THE AFTERNOON: the results that came in */
   .afternoon, .back-office { background: var(--sand); }
   .back-office { scroll-margin-top: var(--far); }
   .back-office .stop { padding-top: 0; }
@@ -692,25 +716,21 @@
        and moon to keep clear of the words. */
     .poster { min-height: calc(max(490px + 25vw, 100svh - 60px) + 52 * var(--larger)); }
     .poster .scene img { object-position: 42% 100%; }
-    .poster .column { padding-block: calc(var(--top-bar) + 12px) 0; }
+    .poster .column { padding-block: calc(var(--under-bar) + 12px) 0; }
     .poster .lead, .in-development { max-width: none; }
     .slip { padding-inline: var(--near); }
     .logs { grid-template-columns: repeat(3, auto); }
 
     .stop { grid-template-columns: clamp(9.5rem, 17vw, 13.5rem) 1fr 1.2fr; column-gap: var(--far); }
     .stop > h2 { grid-column: 2 / -1; }
-    .stop > .clock { grid-row: 1 / span 2; }
+    .stop > .who { grid-row: 1 / span 2; }
+    .stop > :is(.who, h2) { align-self: baseline; }
     .stop > .tell { grid-column: 2; }
     .stop > .beside { grid-column: 3; }
     /* a window takes the whole width, and the words over it what they can fill */
     .stop > .slip { grid-column: 1 / -1; margin-top: var(--near); }
     .stop:has(> .slip) > .tell { grid-column: 2 / -1; max-width: 38em; }
     .stop > .wide { grid-column: 2 / -1; }
-    /* the wave leaves its sky to the words, and its spray stays under them */
-    .noon { display: grid; }
-    .noon > * { grid-area: 1 / 1; }
-    .noon .scene { margin-top: calc(6 * var(--larger)); }
-    .noon h2 { max-width: 9em; }
     .questions .column { grid-template-columns: 1fr 1.6fr; }
     .notices .column { grid-template-columns: 1fr 1fr; }
     /* The drawing lies at the foot, never larger than whole, and the color its sky begins in goes on above it. The
@@ -726,19 +746,24 @@
 
   @media (min-width: 72.5em) {
     .menu-button { display: none; }
-    .menu { position: static; display: flex; gap: var(--apart); padding: 0; background: none; box-shadow: none; }
+    /* a list left open as a tablet is turned stays a list until it is closed */
+    .menu:not(:popover-open) {
+      position: static; display: flex; gap: var(--apart); padding: 0; overflow: visible; background: none;
+      box-shadow: none;
+    }
     .menu a { gap: var(--tight); }
   }
 
   /* PAPER, AND A READER'S OWN HIGH CONTRAST: the drawings go, the words and the real screens stay. */
   @media print, (forced-colors: active) {
-    .scene, .band-edge, .rise::before { display: none; }
+    .scene, .band-edge, .rise::before, .top::after { display: none; }
     .coast { display: block; }
     .poster, .physician { min-height: 0; }
     .physician { background-image: none; }
     .poster .column, .physician .column { padding-bottom: var(--far); }
     .pilot .ask { padding-bottom: 0; }
-    /* with the drawings gone there is no coast to keep in its place, so the second one needs no room for a top bar */
+    /* with the drawings gone there is no coast to keep in its place, so a link to it stops under the top bar, too */
+    .sunrise { scroll-margin-top: var(--near); }
     .sunrise .column { padding-top: 0; }
     /* taller lines: high contrast lays a plate behind each one, and it would cut the letters above it */
     .last-words { padding-top: var(--between); line-height: 1.5; }
@@ -763,7 +788,7 @@
     /* the serpent's time is up, whatever the moment, and it does not start again when the paper is done */
     .logo { --opening: 3.75s -3.75s backwards; }
     /* the top bar stands above the first words here, not over them */
-    .top { position: static; }
+    .top { position: static; background: none; }
     .dawn .column { padding-top: 0; }
     /* nothing here can be pressed on paper; the address to write to stands beside the form's place */
     .menu, .menu-button, .buttons, .skip, .form, summary::before, footer nav { display: none; }
@@ -774,19 +799,19 @@
     .stop, .tell, .pilot .column, .pilot .ask, .notices :is(.column, article, ul) { display: block; }
     :is(.stop, .tell, .ask, article) > * + *, .notices li + li { margin-top: var(--near); }
     article + article { margin-top: var(--far); }
-    figure, li, h2, .clock, .physician { break-inside: avoid; }
-    .clock, h2, h3 { break-after: avoid; }
+    figure, li, h2, .who, .physician { break-inside: avoid; }
+    .who, h2, h3 { break-after: avoid; }
     /* the exact limits are on paper too, open or not */
     details::details-content { display: block; content-visibility: visible; }
   }
 </style>
 </head>
-<body>
+<body id="top">
 <a class="button skip" href="#main">Skip to the page</a>
 <header class="top">
   <div class="column">
-    <a class="logo" href="/">
-      <span class="unseen">Voluta Health</span>
+    <a class="logo" href="#top">
+      <span class="unseen">Voluta Health, top of the page</span>
       <svg viewBox="3 3 60 57" aria-hidden="true">
         <defs>
           <path id="way" d="M212 73c-9.15 0-13.72-8-22.87-8s-13.72 8-22.87 8-13.72-8-22.87-8-13.72 8-22.87 8-13.72-8
@@ -907,7 +932,7 @@
 
 <section class="morning rise" aria-labelledby="huddle-title">
   <div class="column stop">
-    <p class="clock"><time datetime="07:40">7:40</time> <span class="who">Medical assistant and physician</span></p>
+    <p class="who">Medical assistant and physician</p>
     <h2 id="huddle-title">The huddle: what each visit still needs.</h2>
     <div class="tell">
       <p class="label installed">Installed</p>
@@ -935,7 +960,7 @@
 
 <section class="morning" id="front-desk" aria-labelledby="front-desk-title">
   <div class="column stop">
-    <p class="clock"><time datetime="08:00">8:00</time> <span class="who">Front desk</span></p>
+    <p class="who">Front desk</p>
     <h2 id="front-desk-title">One status moves with the visit.</h2>
     <p class="tell">The front desk checks the patient in. The signs below show each step.</p>
     <p class="beside">In the patient portal, adults check in online, read their record and ask for refills.</p>
@@ -979,7 +1004,7 @@
 
 <section class="exam-room rise" id="exam-room" aria-labelledby="exam-room-title">
   <div class="column stop">
-    <p class="clock"><time datetime="10:20">10:20</time> <span class="who">Medical assistant, then physician</span></p>
+    <p class="who">Medical assistant, then physician</p>
     <h2 id="exam-room-title">The note starts in rooming.</h2>
     <div class="tell">
       <p>The medical assistant takes the chief complaint and can start the history. The physician’s note continues
@@ -1016,7 +1041,7 @@
 
 <section class="scribe rise" aria-labelledby="scribe-title">
   <div class="column stop">
-    <p class="clock"><time datetime="10:42">10:42</time> <span class="who">Physician, with the AI scribe</span></p>
+    <p class="who">Physician, with the AI scribe</p>
     <h2 id="scribe-title">The AI’s words are <mark>tinted</mark> for a physician, NP or PA to review.</h2>
     <div class="tell">
       <p>The scribe records only after a tap on “Everyone agreed: start recording”. The recording goes to Google’s AI,
@@ -1056,23 +1081,9 @@
   </div>
 </section>
 
-<section class="noon" aria-labelledby="noon-title">
+<section class="afternoon rise" id="results" aria-labelledby="results-title">
   <div class="column stop">
-    <p class="clock"><time datetime="12:00">Noon</time> <span class="who">Everyone</span></p>
-    <h2 id="noon-title">Lunch is on the schedule, too.</h2>
-  </div>
-  <picture class="scene">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-wave-phone-night.svg" width="780" height="960">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-wave-night.svg">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-wave-phone.svg" width="780" height="960">
-    <img src="/img/coast-wave.svg" width="1600" height="960" loading="lazy" alt="">
-  </picture>
-</section>
-
-<section class="afternoon" id="results" aria-labelledby="results-title">
-  <div class="column stop">
-    <p class="clock"><time datetime="14:00">2:00</time> <span class="who">Physician</span></p>
+    <p class="who">Physician</p>
     <h2 id="results-title">Results wait in an inbox for a clinician to review.</h2>
     <div class="tell">
       <p>Tests overdue for a result are listed, too.</p>
@@ -1104,7 +1115,7 @@
 
 <section class="back-office" id="back-office" aria-labelledby="back-office-title">
   <div class="column stop">
-    <p class="clock"><time datetime="16:30">4:30</time> <span class="who">Front desk and biller</span></p>
+    <p class="who">Front desk and biller</p>
     <h2 id="back-office-title">Charges are checked before any claim.</h2>
     <div class="tell">
       <p>Fixed rules suggest the visit level for a physician, NP or PA to confirm, and flag missing or mismatched
@@ -1124,7 +1135,7 @@
 
 <section class="sundown deep" aria-labelledby="logs-title">
   <div class="column stop">
-    <p class="clock"><time datetime="16:45">4:45</time> <span class="who">Office manager</span></p>
+    <p class="who">Office manager</p>
     <h2 id="logs-title">The office’s logs are kept in the same system as the charts.</h2>
     <ul class="logs wide" role="list">
       <li>Safety checks</li>
@@ -1165,7 +1176,7 @@
 
 <section class="evening deep" id="security" aria-labelledby="security-title">
   <div class="column stop">
-    <p class="clock"><time datetime="17:00">5:00</time> <span class="who">Physician</span></p>
+    <p class="who">Physician</p>
     <h2 id="security-title">The last note is signed.</h2>
     <p class="lead wide">How the records are protected:</p>
     <ul class="facts wide" role="list">
@@ -1481,6 +1492,17 @@
   const menu = document.getElementById('menu');
   menu.addEventListener('click', event => {
     if (event.target.closest('a')) menu.hidePopover?.();
+  });
+
+  // At the very top the bar has no ground of its own, so that the whole sky is seen, its clouds and stars too.
+  const bar = document.querySelector('.top');
+  const showGround = () => bar.classList.toggle('at-rest', scrollY <= 0);
+  addEventListener('scroll', showGround, { passive: true });
+  showGround();
+
+  // What the Tab key comes to is never left under the top bar, as Safari would leave it.
+  addEventListener('keyup', ({ key }) => {
+    if (key === 'Tab') document.querySelector(':focus-visible')?.scrollIntoView({ block: 'nearest' });
   });
 
   // The pilot form. It sends nothing: it writes an email in the visitor's own email app, for them to send.
