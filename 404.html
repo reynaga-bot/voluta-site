@@ -7,7 +7,7 @@
      of index.html has the command: run it with 404.html in place of index.html. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';
   script-src 'none';
-  style-src 'sha256-hUOCPhlmi3b8PUI7RvERp1rFsIEjSc27zycDe6TP8yA=';
+  style-src 'sha256-dh9RAPgZwMCFpbF68FHLDA16mz/D4XbrLv7rvl0gYP8=';
   font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -19,7 +19,7 @@
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <style>
-  /* The home page's dawn, and nothing else. The names and values are the home page's. */
+  /* The home page's first light, and nothing else. The names and values are the home page's. */
   :root {
     color-scheme: light dark;
     --ink: #10233F; --dawn: #C8D5F1; --button: #1D4ED8; --button-over: #1840B4; --on-button: #FFFFFF;
@@ -36,17 +36,20 @@
     src: url("/fonts/voluta-sans-semibold.woff2") format("woff2");
   }
   * { box-sizing: border-box; }
-  /* the room at the foot grows with a reader's own larger letters, so that no word reaches the sea */
+  /* The clinic lies whole at the foot, on a phone cut to the house, and its sky's own color goes on above it. The room
+     kept for it grows with the window and with a reader's own larger letters, and the lines are short: no word reaches
+     the tree, nor the far hill, whose top is 34.6vw over the foot. */
   body {
-    min-height: 100svh; margin: 0; padding: clamp(48px, 12vh, 120px) clamp(20px, 5.2vw, 68px) 26.25rem;
-    background: var(--dawn) url("/img/coast-dawn.svg") 42% 100% / cover no-repeat;
+    min-height: 100svh; margin: 0;
+    padding: clamp(48px, 12vh, 120px) clamp(20px, 5.2vw, 68px) max(28.5rem, 35vw);
+    background: var(--dawn) url("/img/clinic-desk.svg") 54% 100% / max(100%, 56rem) auto no-repeat;
     color: var(--ink); font: 400 1.125rem/1.55 "Voluta Sans", system-ui, sans-serif;
   }
   h1 {
     margin: 16px 0 0; font-size: clamp(2.125rem, 5.6vw, 5rem); font-weight: 600; letter-spacing: -.03em;
     line-height: 1.05;
   }
-  p { max-width: 34em; }
+  p { max-width: 26em; }
   a { color: inherit; text-underline-offset: .2em; }
   .button {
     display: inline-flex; align-items: center; min-height: 52px; padding: 8px 28px; border: 2px solid transparent;
@@ -54,7 +57,7 @@
   }
   .button:hover { background: var(--button-over); }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-  @media (prefers-color-scheme: dark) { body { background-image: url("/img/coast-dawn-night.svg"); } }
+  @media (prefers-color-scheme: dark) { body { background-image: url("/img/clinic-desk-night.svg"); } }
   @media print { body { background: none; } }
 </style>
 </head>
