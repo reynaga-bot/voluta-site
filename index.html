@@ -2,37 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Only this page's own style and script, and the site's own fonts and pictures, may load: anything else, such as a
-     script slipped into the page or a request to another site, is refused by the browser. When the style or the
-     script below changes, its sha256 in these lines must be updated, from the exact text between the tags:
+<!-- Only this page's own style and scripts, and the site's own fonts and pictures, may load: anything else, such as a
+     script slipped into the page or a request to another site, is refused by the browser. When the style or one of
+     the two scripts below changes, its sha256 in these lines must be updated, from the exact text between the tags:
      python3 -c "import re,hashlib,base64;h=open('index.html',encoding='utf-8').read();[
      print(t,'sha256-'+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode())
      for t in ('style','script') for m in re.findall('<'+t+'>(.*?)</'+t+'>',h,re.S)]" -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';
-  script-src 'sha256-QYgMEoFHQt3sePVt8UsMvL7yVxfmvw6e+f+vLLH4Pu4=';
-  style-src 'sha256-gb6oGB1+/KeVBsQWCbcwzmly6nejwS9SLNuA13Nz1Cs=';
+  script-src 'sha256-GYNIjegEtr+t9Cn7PjRff7GJxLx1IdQNGk4xSuQmYdM='
+    'sha256-EGFBYGdA5ityiW4AmegYJyhvHzk64zbHx1AxLl7mpwQ=';
+  style-src 'sha256-uv9EqODu9adVTIOyGOAsbYkkB6FeOPuhkAw5HlnhUpM=';
   font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voluta Health · Primary care EHR, in development</title>
-<meta name="description" content="Voluta is an electronic health record (EHR) for primary care, in development, designed
-  by a family physician and used with pretend patients only. One clinic’s day, front desk to back office, and where
-  each part stands.">
+<title>Voluta Health · EHR for primary care practices, in development</title>
+<meta name="description" content="Voluta is an electronic health record (EHR) for primary care practices, in
+  development. Take a pretend patient from the front desk to the bill, with Voluta’s own buttons.">
 <link rel="canonical" href="https://volutahealth.com/">
 <meta name="theme-color" content="#C8D5F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="Voluta Health · Primary care EHR, in development">
+<meta property="og:title" content="It’s your practice. Run all of it in one place.">
 <!-- A chat app shows these words as they are sent, so a line may break beside a value and never inside it. -->
 <meta property="og:description"
-  content="In development, with pretend patients only. One clinic’s day, front desk to back office.">
-<!-- The picture is the first screen's coast, name and headline, with two short lines of its own under them, 1200 by
-     630: take it again when the headline or coast-dawn.svg changes. -->
-<meta property="og:image" content="https://volutahealth.com/img/og-coast.jpg">
+  content="An electronic health record for primary care practices, in development. Try a pretend visit.">
+<!-- The picture is the first screen's clinic, name and headline, with a line of its own under them, 1200 by 630: make
+     it again when the headline or clinic-desk.svg changes. -->
+<meta property="og:image" content="https://volutahealth.com/img/og-clinic.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt"
-  content="Voluta, at dawn: The clinic day you trained for. One record system for primary care. In development.">
+  content="Voluta, a clinic at dawn: It’s your practice. Run all of it in one place. In development.">
 <meta property="og:url" content="https://volutahealth.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voluta Health">
@@ -55,8 +55,7 @@
 <style>
   /* THE NAMES. Every color, type size and space between things is named here once: day first, then the same names for
      night; paper's few colors are in its own rule at the end. What stays a number elsewhere is measured against a
-     drawing, or is the size of one control. A place on the page sets only its ground; the words on it take --ink, or
-     --pale inside .deep. */
+     drawing or inside the visit's window, or is the size of one control. */
   :root {
     color-scheme: light dark;
 
@@ -68,76 +67,86 @@
     --serpent-eye: #FFFFFF;
     --serpent-tongue: #D6365C;
 
-    /* words on grounds that are light by day */
+    /* words on grounds that are light by day, and on what stays light by night too: the lit sign and the slip */
     --ink: #10233F;
     --ink-quiet: #33475F;
     --ink-link: #1A45BE;
-    --ink-installed: #13684A;
-    --ink-testing: #8A4B00;
+    --ink-on-light: #10233F;
 
     /* words on grounds that are dark at every hour */
     --pale: #F6F1E4;
     --pale-quiet: #C8D4DA;
     --pale-link: #A9C8FF;
-    --pale-installed: #8FD6AE;
     --gold: #FFD596;
 
-    /* The grounds, dawn to dusk. Each but --mid-morning is also in its drawing, as --board and --window are, and --dawn
-       in the theme-color lines above. 404.html keeps its own --ink, --dawn, --button, --button-over and --on-button.
-       Change them together. */
+    /* The grounds, dawn to dusk. Each but --sand is also in a drawing that begins or ends in it, and --dawn in the
+       theme-color lines above. 404.html keeps its own --ink, --dawn, --button, --button-over and --on-button. Change
+       them together. */
     --dawn: #C8D5F1;
-    --sunrise: #B9D9E8;
-    --field: #0F3A2C;
-    --morning: #C6E1EA;
-    --meadow: #184F3A;
-    --mid-morning: #BFE1EC;
+    --garden: #1F4A47;
     --sand: #F7EBD2;
-    --sundown: #322E5C;
-    --evening: #272650;
-    --beach: #DAD4C6;
-    --surf: #225670;
-    --deep-water: #111C3A;
     --dusk: #2E2F5F;
     --hill: #12302F;
 
-    /* the boards on the clinic's path, the ink on them and on every real screen, and the clinic's lit windows */
-    --board: #FFFDF6;
-    --on-board: #10233F;
+    /* the clinic's lit windows, what stands in them, and their light on the ground */
     --window: #FFC45C;
+    --lamp-near: #FFE3A3;
+    --lamp-spill: #FFDD9A;
+    --lit-room: #B9692F;
+    --window-bar: #FFEBCF;
 
-    /* the buttons, the form, the white slip a real screen sits on, and the tint Voluta puts on the AI's words */
+    /* the buttons, our own paper with its lines and the form on it, and the white slip a real screen sits on */
     --button: #1D4ED8;
     --button-over: #1840B4;
     --on-button: #FFFFFF;
-    --button-second: #FFFDF6;
-    --form: #FFF9EC;
-    --form-quiet: #4A5B70;
+    --paper: #FFF9EC;
+    --paper-line: #E6DCC6;
     --form-line: #6B7A8C;
     --form-wrong: #B42318;
     --slip: #FFFFFF;
     --slip-shadow: 0 2px 6px rgb(8 30 31 / .16), 0 18px 40px -16px rgb(8 30 31 / .42);
-    --tint: #FFECB8;
-    --tint-ink: #4A2A00;
-    --tint-line: #8A4F00;
 
-    /* Sizes of type. The sunrise's first line is longer than dawn's, so on a phone it is set a little smaller, and
-       stays whole when the reader's letters are larger. The plus that opens a text is measured by the words beside it
-       (em). The two for the signs are measured in hundredths of their drawing's width (cqw); in a row, letters set
-       larger grow only as far as the longest word still fits its board. */
+    /* Voluta's own colors, each by its name in Voluta's styles.css with a v before it */
+    --v-bg: #F3F4F6;
+    --v-surface: #FFFFFF;
+    --v-ink: #111827;
+    --v-muted: #4B5563;
+    --v-line: #D9DDE3;
+    --v-head: #F6F7F9;
+    --v-accent: #1D4ED8;
+    --v-accent-ink: #FFFFFF;
+    --v-accent-soft: #E8EFFF;
+    --v-amber: #FFB020;
+    --v-amber-ink: #2B1A00;
+    --v-ref: #A83808;
+    --v-ref-soft: #FFE6D5;
+    --v-rx: #6D28D9;
+    --v-rx-soft: #EDE4FF;
+    --v-crit: #C81E1E;
+    --v-crit-soft: #FEE4E2;
+    --v-good: #067647;
+    --v-good-soft: #D1FADF;
+    --v-lab: #08776A;
+    --v-lab-soft: #D5F5EF;
+
+    /* Sizes of type. The plus that opens a real screen, and the codes, are measured by the words beside them (em). */
     --type-logo: min(3rem, 16vw);
-    --type-poster: clamp(1.75rem, min(9.6vw, 4.6vw + 1.75rem, 11vh), 7rem);
-    --type-sunrise: min(var(--type-poster), 8.2vw);
+    --type-headline: max(1.75rem, min(9.6vw, 4.6vw + 1.75rem, 11vh));
     --type-place: clamp(2rem, 4.8vw, 4.25rem);
     --type-last-words: min(var(--type-place), 8.4vw);
-    --type-line: clamp(1.75rem, 4.3vw, 3.875rem);
+    --type-long-word: min(var(--type-line), 15vw);
+    --type-line: clamp(1.75rem, 1.05rem + 2.1vw, 3.25rem);
+    --type-scene: clamp(1.625rem, 2.6vw, 2.125rem);
     --type-small-place: clamp(1.375rem, 2.2vw, 1.875rem);
     --type-lead: clamp(1.1875rem, .35rem + 1.45vw, 1.5rem);
+    --type-sheet: 1.25rem;
     --type-body: 1.125rem;
+    --type-window: 1.0625rem;
     --type-note: 1rem;
+    --type-small: .9375rem;
     --type-caption: .875rem;
     --type-plus: 1.5em;
-    --type-sign: clamp(.875rem, 4.3cqw, 1.75rem);
-    --type-sign-in-a-row: clamp(min(1rem, 2.6cqw), 1.34cqw, 2rem);
+    --type-code: .9em;
 
     /* Spaces, the top bar, and the widest a line of the page gets. The bar, the sky over it that scrolls away, and the
        room the first words keep for both grow with the reader's letters. */
@@ -149,15 +158,12 @@
     --far: 48px;
     --between: clamp(64px, 8vw, 120px);
     --bar: 4rem;
-    --bar-rest: 1rem;
-    --under-bar: 6rem;
+    --bar-rest: .5rem;
+    --air: .75rem;
     --page: 77.5rem;
     --round: 10px;
     /* half a button's height, so its ends are round; a button of two lines still keeps every letter on it */
     --pill: 26px;
-    /* what a reader who sets larger letters adds to each rem: nothing at the usual 16 px. Words that stand on a drawing
-       push it down by a number of these, and its own sky color goes on above it. */
-    --larger: max(0px, 1rem - 16px);
   }
 
   @media screen and (prefers-color-scheme: dark) {
@@ -171,34 +177,46 @@
       --ink: #EAF0F4;
       --ink-quiet: #BECBD5;
       --ink-link: var(--pale-link);
-      --ink-installed: var(--pale-installed);
-      --ink-testing: var(--gold);
 
       --dawn: #0B1B33;
-      --sunrise: #17305A;
-      --field: #081E1F;
-      --morning: #10233C;
-      --meadow: #0B2A2A;
-      --mid-morning: #0F2138;
+      --garden: #0A2224;
       --sand: #1A2C3B;
-      --sundown: #0E1330;
-      --evening: #0B112A;
-      --beach: #27333F;
-      --surf: #17475F;
-      --deep-water: #0B1428;
       --dusk: #1B1D42;
       --hill: #0C2423;
 
-      --board: #DDE4E6;
+      --lamp-near: #FFE09A;
+      --lamp-spill: #D9A254;
+      --lit-room: #A65F30;
+      --window-bar: #B4C2CC;
 
       --button: #2F62E4;
       --button-over: #2553CC;
-      --button-second: #0F2340;
-      --form: #12242B;
-      --form-quiet: #BECBD5;
+      --paper: #12242B;
+      --paper-line: #2B424B;
       --form-line: #7E929D;
       --form-wrong: #FFB4A8;
       --slip: #E6EBEE;
+
+      --v-bg: #111316;
+      --v-surface: #1A1D21;
+      --v-ink: #E6E8EB;
+      --v-muted: #A1A8B3;
+      --v-line: #2E333A;
+      --v-head: #20242A;
+      --v-accent: #8FB0FF;
+      --v-accent-ink: #0A1A44;
+      --v-accent-soft: #1F2A3D;
+      --v-amber: #FFC233;
+      --v-ref: #FFB58A;
+      --v-ref-soft: #4A2412;
+      --v-rx: #C4A8FF;
+      --v-rx-soft: #33255C;
+      --v-crit: #FF8F85;
+      --v-crit-soft: #4A1D1A;
+      --v-good: #6FE0A0;
+      --v-good-soft: #123A25;
+      --v-lab: #6FE0CF;
+      --v-lab-soft: #123D38;
     }
   }
 
@@ -230,48 +248,41 @@
     background: var(--hill);
     font: 400 var(--type-body)/1.55 "Voluta Sans", "Stand-in", system-ui, sans-serif;
   }
-  /* what the words on a ground are; .deep grounds are dark by day too, and .dry is the light one inside them */
-  body, .dry, .form {
+  /* what the words on a ground are; .deep grounds are dark by day too, and the form is the light one inside them */
+  body, .form {
     --words: var(--ink);
     --quiet: var(--ink-quiet);
     --link: var(--ink-link);
-    --installed: var(--ink-installed);
-    --testing: var(--ink-testing);
     --heading: var(--ink);
   }
   .deep {
     --words: var(--pale);
     --quiet: var(--pale-quiet);
     --link: var(--pale-link);
-    --installed: var(--pale-installed);
-    --testing: var(--gold);
     --heading: var(--gold);
   }
-  section, footer, .dry, .deep, .form { color: var(--words); }
-  h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+  section, footer, .deep, .form { color: var(--words); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
   ul, ol { list-style: none; }
-  h1, h2, h3 { color: var(--heading); font-weight: 600; text-wrap: balance; }
-  h2 { font-size: var(--type-place); line-height: 1.06; letter-spacing: -.025em; }
-  /* .shore h3 is named again because .label would make it small */
-  h3, .shore h3, .today h2, .notices h2 {
-    font-size: var(--type-small-place); line-height: 1.2; letter-spacing: -.01em;
-  }
+  h1, h2, h3, .why b { color: var(--heading); font-weight: 600; text-wrap: balance; }
+  h2, .why b { font-size: var(--type-place); line-height: 1.06; letter-spacing: -.025em; }
   /* a word longer than its line, as our address is in large letters on a phone, breaks and pushes nothing wider */
-  :is(p, li) { text-wrap: pretty; overflow-wrap: anywhere; }
-  /* a name such as ICD-10 does not break at its hyphen */
+  p, li, dd { text-wrap: pretty; overflow-wrap: anywhere; }
+  /* what is hidden stays so, whatever display its own rule gives it */
+  [hidden] { display: none !important; }
+  /* a name such as axe-core does not break at its hyphen */
   .whole { white-space: nowrap; }
   img { display: block; width: 100%; height: auto; }
   a { color: var(--link); text-underline-offset: .2em; }
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible {
     outline: 3px solid var(--words); outline-offset: 3px; border-radius: 3px;
-    scroll-margin-block: var(--near); /* its ring keeps clear of the top bar and of the window's foot */
+    scroll-margin-block: var(--near); /* its ring keeps clear of the window's edges */
   }
   label :focus-visible { scroll-margin-top: var(--far); } /* and a field's name is seen above it */
   .column { width: min(var(--page), 100% - 2 * var(--side)); margin-inline: auto; }
-  .lead { font-size: var(--type-lead); line-height: 1.45; }
   .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .skip { position: absolute; left: var(--side); top: -100px; z-index: 3; }
+  .skip { position: absolute; left: var(--side); top: -100vh; z-index: 3; }
   .skip:focus { top: var(--near); }
   .button {
     display: inline-flex; align-items: center; justify-content: center;
@@ -281,13 +292,6 @@
     font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
   }
   .button:hover { background: var(--button-over); }
-  .second { border-color: var(--lettering); background: var(--button-second); color: var(--lettering); }
-  .second:hover { background: var(--lettering); color: var(--button-second); }
-
-  /* A drawing runs from edge to edge. Its section's ground is the color its sky begins in, and the next section's
-     ground is the color it ends in, so that the day is one place and not a row of pictures. Only the dawn hands on no
-     color: the sunrise is the same coast begun again. */
-  .scene { display: block; }
   /* A place that does not carry on the color before it begins in the same hand: its ground rises over the last one in
      one long wave. Were the wave repeated, the foot of its next copy would show as a line above it. */
   .rise { position: relative; }
@@ -296,114 +300,32 @@
     background: inherit; mask: url("/img/edge.svg") 50% 100% / max(100%, 900px) 100% no-repeat;
   }
 
-  /* A label says how far a part has come: a full disc, a half one, an empty ring. Drawn with borders, so that paper
-     shows them too. */
-  .label { color: var(--words); font-size: var(--type-note); font-weight: 600; line-height: 1.4; }
-  .label::before {
-    content: ""; display: inline-block; width: .85em; height: .85em; margin-right: .5em; vertical-align: -.08em;
-    border: .13em solid; border-radius: 50%;
-  }
-  .installed { color: var(--installed); }
-  .installed::before { width: 0; height: 0; border-width: .425em; }
-  .testing { color: var(--testing); }
-  .testing::before { border-left-width: .46em; }
-
-  /* A whole window of Voluta on its own white slip. Its place in Voluta stands over it and its caption under it,
-     both in line with the start of its lines. */
-  .slip {
-    padding: var(--near) 0; overflow: hidden;
-    border-radius: var(--round); background: var(--slip); box-shadow: var(--slip-shadow); color: var(--on-board);
-  }
-  .slip img { mix-blend-mode: multiply; }
-  .slip p { margin: 0 8px; font-weight: 600; }
-  .slip figcaption { margin: var(--near) 8px 0; font-size: var(--type-caption); line-height: 1.4; text-wrap: balance; }
-
-  /* the exact limits of a part, one press away */
-  summary {
-    display: flex; align-items: center; gap: var(--near);
-    min-height: 48px; width: fit-content;
-    color: var(--link); font-weight: 600; cursor: pointer; list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  /* the second content is the same sign with nothing for a screen reader to say, where the browser knows how */
-  summary::before {
-    content: "+"; content: "+" / "";
-    width: .7em; font-size: var(--type-plus); font-weight: 400; line-height: 1;
-  }
-  details[open] > summary::before { content: "\2013"; content: "\2013" / ""; }
-  summary span { text-decoration: underline; text-underline-offset: .25em; }
-  .more > :not(summary) { max-width: 68ch; }
-  .more li, .more p { padding-block: var(--tight); }
-  /* what a screen reader hears when it changes: empty, it stays where its words will be heard, but takes no room */
-  [role="status"]:empty { position: absolute; }
-
-  /* A STOP OF THE DAY: who is working, then what happens and, at some, a whole window of Voluta. It bears no hour, so
-     that one can be added anywhere. */
-  .stop { position: relative; z-index: 1; display: grid; gap: var(--apart); padding-block: var(--between); }
-  /* a drawing's sky starts plain, so the words above it may stand in it */
-  .stop + :is(.scene, .path) { margin-top: max(-6vw, -84px); }
-  /* at the arch and the pier it stays plain for longer, so on a phone these two come up nearer to the words */
-  :is(.back-office, .sundown) .stop + .scene { margin-top: max(-22vw, -84px); }
-  .who { color: var(--quiet); font-size: var(--type-lead); line-height: 1.35; }
-  .tell { display: grid; gap: var(--step); align-content: start; justify-items: start; }
-
-  /* THE TOP BAR goes with the reader down the page. Its ground is the first sky's own color and fades out at its foot,
-     so at the very top only the sky is seen. The places are one list: a slip that opens, or a row in a wide window. */
+  /* THE TOP BAR goes with the reader down the page. At the very top it has no ground, so only the sky is seen. */
   .top {
     position: absolute; inset: 0 0 auto; z-index: 2; padding-top: var(--bar-rest);
     background: var(--dawn); color: var(--ink);
   }
-  /* one pixel into the bar, or a line shows between them on a screen that divides its pixels; behind the serpent */
-  .top::after {
-    content: ""; position: absolute; inset: calc(100% - 1px) 0 auto; height: var(--near);
-    background: linear-gradient(var(--dawn), transparent); pointer-events: none; z-index: -1;
+  .top.at-rest { background: none; }
+  .top .column {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--near); height: var(--bar);
   }
-  .top.at-rest, .top.at-rest::after { background: none; }
-  .top .column { display: flex; align-items: center; justify-content: space-between; min-height: var(--bar); }
-  /* In a very low window it stays behind, or it would cover too much. What a link leads to stops under it, but for the
-     sunrise, whose coast must land where the dawn's stood. */
+  .top nav { display: flex; gap: var(--apart); }
+  .top nav a {
+    display: flex; align-items: center; min-height: 48px; padding-block: var(--tight); color: inherit;
+    font-weight: 600; line-height: 1.2; text-decoration: none;
+  }
+  .top nav a:hover { text-decoration: underline; }
+  /* a phone's bar has room for one; the foot of the page has them all */
+  @media (max-width: 43.75em) { .top nav a:not([href="#pilot"]) { display: none; } }
+  /* In a very low window it stays behind, or it would cover too much. What a link leads to stops under it. */
   @media screen and (min-height: 20em) {
-    html { scroll-padding-top: var(--bar); }
-    .sunrise { scroll-margin-top: calc(-1 * var(--bar)); }
+    html { scroll-padding-top: calc(var(--bar) + var(--near)); }
     .top {
       position: sticky; top: calc(-1 * var(--bar-rest)); margin-bottom: calc(-1 * (var(--bar-rest) + var(--bar)));
     }
-    .top :focus-visible { scroll-margin-top: calc(-1 * var(--bar)); }
+    .top :focus-visible { scroll-margin-top: calc(-1 * (var(--bar) + var(--near))); }
   }
-  .menu-button {
-    min-height: 48px; padding: 8px 20px; border: 2px solid; border-radius: var(--pill);
-    background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
-  }
-  .menu {
-    position: fixed; inset: calc(var(--bar-rest) + var(--bar)) var(--side) auto; width: auto; margin: 0;
-    max-height: calc(100dvh - var(--bar-rest) - var(--bar) - var(--near));
-    padding: var(--near) var(--apart) var(--near) var(--step); overflow: auto;
-    border: 0; border-radius: var(--round); background: var(--form); color: var(--ink);
-    box-shadow: var(--slip-shadow);
-  }
-  .menu a {
-    display: flex; align-items: center; gap: var(--near); min-height: 48px;
-    color: inherit; font-weight: 600; text-decoration: none;
-  }
-  .menu a:hover { text-decoration: underline; }
-  /* two columns on a phone held sideways, so that every place is seen */
-  @media (min-width: 28em) and (max-height: 26em) {
-    .menu:popover-open { display: grid; grid-template-columns: auto auto; column-gap: var(--apart); }
-  }
-  .menu svg {
-    width: 22px; height: 22px;
-    fill: none; stroke: var(--lettering); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-  }
-  /* a browser too old for a list that opens has it in the open, above the first scene */
-  @supports not selector(:popover-open) {
-    .top, .top.at-rest { position: relative; top: 0; margin: 0; background: var(--dawn); }
-    .top .column { flex-wrap: wrap; }
-    .menu-button { display: none; }
-    .menu {
-      position: static; display: flex; flex-wrap: wrap; gap: 0 var(--apart); padding: 0; overflow: visible;
-      background: none; box-shadow: none;
-    }
-  }
+
   .logo {
     padding-block: var(--tight); color: var(--lettering); text-decoration: none; white-space: nowrap;
     font-size: var(--type-logo); font-weight: 600; letter-spacing: -.01em; line-height: 1;
@@ -509,123 +431,195 @@
     74.1%, to { opacity: 0; }
   }
 
-  /* DAWN, THEN SUNRISE: two posters of one coast, with the words on its sky. */
-  .poster { position: relative; }
-  .dawn { background: var(--dawn); }
-  .sunrise { background: var(--sunrise); }
-  /* On a phone the drawing lies whole at the foot, and its own sky color goes on above it: the words end in the part of
-     its sky that is kept empty for them. */
-  .poster .scene img { position: absolute; inset: auto 0 0; }
-  .poster .column { position: relative; padding-block: calc(var(--under-bar) + 8px) 106vw; }
-  .poster :is(h1, h2) { font-size: var(--type-poster); line-height: 1.02; letter-spacing: -.035em; }
-  .poster :is(h1, h2) span { display: block; }
-  .sunrise h2 { font-size: var(--type-sunrise); }
-  .poster .lead { margin-top: var(--step); }
-  /* a little smaller on a phone, so that the two stand side by side */
-  .buttons { display: flex; flex-wrap: wrap; gap: var(--near); margin-top: var(--step); font-size: var(--type-note); }
-  .in-development { margin-top: var(--near); }
-  /* on a phone only: the two buttons, which may stand one under the other, are of one length */
-  @media (max-width: 43.75em) {
-    .buttons .button { flex: 1 1 auto; }
-    .slip { max-width: 500px; } /* a phone's window of Voluta is never drawn much larger than on a phone */
+  /* THE FIRST MINUTE. One pretend visit, front desk to bill, in one window that hangs before the clinic.
+     The words keep their own sky, the clinic is drawn up to their foot and the visit up to the clinic's: larger letters
+     push all of it down and never run over it. Each share is of the page's width, read off the drawing. */
+  .first { background: var(--garden); }
+  .words { background: var(--dawn); }
+  .words .column { position: relative; z-index: 1; padding-top: calc(var(--bar-rest) + var(--bar) + var(--air)); }
+  .words h1 { font-size: var(--type-headline); line-height: 1.04; letter-spacing: -.025em; }
+  .words h1 span { display: block; }
+  .words p { margin-top: var(--near); line-height: 1.4; }
+  .words a {
+    display: inline-flex; align-items: center; max-width: 72vw; min-height: 48px; margin-top: calc(-1 * var(--near));
+  }
+  .clinic { position: relative; margin-top: -87%; overflow: clip; }
+
+  /* The lamps lie over the drawing: this part of it, seen through the same frame. */
+  .lamps { position: absolute; left: 28.846%; top: 46.175%; width: 75.692%; }
+  .lamps g { opacity: 0; scroll-margin-top: var(--apart); } /* in sight with the eaves over it */
+  .lamps .now { opacity: 1; }
+  .glow { fill: var(--window); opacity: .26; }
+  .spill { fill: var(--lamp-spill); opacity: .8; }
+  .lamp { fill: var(--window); }
+  .lamp-near { fill: var(--lamp-near); }
+  .inside { fill: var(--lit-room); }
+  .bars { fill: none; stroke: var(--window-bar); stroke-width: 5; }
+  .sill { fill: var(--window-bar); }
+
+  .stage {
+    position: relative; display: grid; gap: var(--step); align-content: start;
+    width: calc(100% - 20px); max-width: 40rem; min-height: 89vw; margin-top: -89%; padding-bottom: var(--far);
+  }
+  .visit {
+    overflow: hidden; border-radius: var(--round); background: var(--v-bg); box-shadow: var(--slip-shadow);
+    font-size: var(--type-window); line-height: 1.45; overflow-wrap: anywhere;
+  }
+  /* seen only where the device sets its own high-contrast colors, which leave out grounds and shadows */
+  .visit, .aside, .message, .paper { outline: 1px solid transparent; }
+
+  /* where we speak, and not Voluta */
+  .ours { padding: 0 14px var(--near); background: var(--paper); }
+  .ours h2 { margin-bottom: var(--tight); font-size: var(--type-scene); line-height: 1.15; letter-spacing: -.015em; }
+  .ours p { font-size: var(--type-body); line-height: 1.4; }
+  .aside { margin: 8px; padding: 10px 14px; border-radius: 8px; }
+  .aside, .ours .fine { color: var(--ink-quiet); font-size: var(--type-small); }
+  .rooms {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 6px 14px;
+    background: var(--paper); color: var(--ink-quiet); font-size: var(--type-small);
+  }
+  .rooms .now { color: var(--ink); font-weight: 600; }
+  .rooms b { padding: 1px 6px; border-radius: 4px; background: var(--window); color: var(--ink-on-light); }
+
+  /* Voluta: white panels with gray headings, its pills, its buttons, its messages */
+  .panel {
+    margin: 8px; padding: var(--near) 14px;
+    border: 1px solid var(--v-line); border-radius: 8px; background: var(--v-surface); color: var(--v-ink);
+  }
+  .panel h3 {
+    margin: calc(-1 * var(--near)) -14px var(--near); padding: 9px 14px;
+    border-bottom: 1px solid var(--v-line); border-radius: 8px 8px 0 0; background: var(--v-head); color: inherit;
+    font-size: var(--type-small); letter-spacing: .05em; text-transform: uppercase;
+  }
+  .sub { color: var(--v-muted); font-size: var(--type-small); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-code); }
+  .pill {
+    display: inline-block; padding: 0 9px; border: 1px solid transparent; border-radius: 12px;
+    background: var(--v-crit-soft); color: var(--v-crit); font-size: var(--type-caption); font-weight: 600;
+  }
+  .arrived { background: var(--v-ref-soft); color: var(--v-ref); }
+  .rooming { background: var(--v-rx-soft); color: var(--v-rx); }
+  .with-physician { background: var(--v-lab-soft); color: var(--v-lab); }
+  .complete { background: var(--v-good-soft); color: var(--v-good); }
+  .message { margin: 8px; padding: 10px 14px; border-radius: 6px; background: var(--v-ink); color: var(--v-bg); }
+  .visit button {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 48px; padding: 8px 20px;
+    border: 1px solid transparent; border-radius: 6px; background: var(--v-accent); color: var(--v-accent-ink);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .visit > button { width: calc(100% - 16px); margin: 8px; }
+  /* what a press brings to the screen's edge keeps room for its ring, and our words for the strip over them */
+  .visit :is(button, .rooms, [data-work]) { scroll-margin-block: var(--near); }
+  .visit [data-scene] { scroll-margin-top: var(--far); }
+  .visit .refresh { border: 1.5px solid var(--v-accent); background: var(--v-accent-soft); color: var(--v-accent); }
+  .refresh svg {
+    width: 1.35em; height: 1.35em;
+    fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .visit .sign { background: var(--v-amber); color: var(--v-amber-ink); }
+  .visit .plain {
+    width: fit-content; padding: 0; background: none; color: var(--ink-link);
+    text-decoration: underline; text-underline-offset: .2em;
   }
 
-  /* the green field under the sunrise: today's schedule, and what the three labels mean */
-  .field { background: var(--field); }
-  .today { display: grid; gap: var(--far); padding-bottom: var(--between); }
-  .today .slip { position: relative; margin-top: -64px; }
-  .today > div { display: grid; gap: var(--step); align-content: start; }
-  .meaning { display: grid; gap: var(--step) var(--apart); }
-  .meaning .label { display: block; }
+  /* large letters give each part a line of its own */
+  .patient { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+  .patient > * { flex: 1 1 10rem; }
+  .patient > :is(.mono, .sub) { flex: 0 0 4.75rem; }
+  .patient button { flex-basis: 100%; margin-top: 10px; }
+  /* on a phone the strip and the sign have said the rest */
+  @media (max-width: 43.75em) { .with { display: none; } }
+  .boxes { display: grid; gap: var(--near); }
+  .boxes dt { display: flex; flex-wrap: wrap; gap: 0 10px; font-weight: 600; }
+  .boxes dt .sub { font-weight: 400; }
+  .box { padding: 6px 10px; border: 1px solid var(--v-line); border-radius: 6px; }
+  .boxes + button { margin-top: var(--near); }
+  .boxes + button + .sub { margin-top: 8px; }
 
-  /* THE MORNING: the huddle, then the front desk and the path to the door */
-  .morning { background: var(--morning); }
-  /* after the huddle the next stop stands on the same ground and brings its own space above it */
-  .morning.rise .stop { padding-bottom: 0; }
-  .morning:not(.rise) .stop { padding-bottom: var(--far); }
-  /* a link to it leaves the shadow of the huddle's picture behind the top bar */
-  .morning:not(.rise) { scroll-margin-top: calc(-1 * var(--far) + var(--near)); }
-  /* The words stand on the six boards of the drawing, so they are measured in hundredths of its width (cqw). Each
-     brings its board's color, so that words set larger by the reader still have a board under them. */
-  .path { position: relative; container-type: inline-size; }
-  .signs { position: absolute; inset: auto 7.95cqw 10.64cqw; display: grid; gap: 5.13cqw; }
-  .signs li {
-    display: grid; place-items: center; width: 51.28cqw; min-height: 11.28cqw; padding-block: .15em;
-    border-radius: 1.8cqw; background: var(--board); color: var(--on-board);
-    font-size: var(--type-sign); font-weight: 600; line-height: 1.2; text-align: center;
+  .panel li + li { border-top: 1px solid var(--v-line); }
+  .ticked li { padding-block: 8px; }
+  .ticks label {
+    display: grid; grid-template-columns: auto 1fr; gap: var(--near); align-items: center;
+    min-height: 48px; padding-block: 8px;
   }
-  .signs li:nth-child(even) { margin-left: 32.82cqw; }
+  .ticks input { width: 24px; height: 24px; margin: 0; accent-color: var(--v-accent); }
+  .typed { display: grid; gap: 4px; padding-bottom: var(--near); }
+  .problems .message { margin: 8px 0 0; }
+  .charges .ticked:not(:empty) + p { display: none; }
+  .ticked .sub { display: block; }
+  .charges .place, .billing .ticked .sub { display: none; }
+  .plan { margin-top: var(--near); }
+  .plan p:nth-child(1), .answer p:nth-child(1) { font-weight: 600; }
+  .sheet h3 { font-size: var(--type-sheet); letter-spacing: -.01em; text-transform: none; }
+  .sheet button { margin-top: var(--near); }
+  .billing .ticked li { margin-top: 8px; padding: 4px 8px; border: 1px solid var(--v-line); border-radius: 4px; }
+  .billing :is(.pill, button, .answer) { margin-top: var(--near); }
 
-  /* THE PHYSICIAN'S LINE, alone in the meadow; the next stop's sand rises over the feet of its grass */
-  .physician {
-    display: grid; align-items: center; min-height: min(72svh, 680px);
-    background: var(--meadow) url("/img/coast-meadow.svg") 75% 100% / max(100%, 1000px) auto no-repeat;
+  .foot { padding-top: var(--near); }
+  .end { padding-top: var(--step); }
+  .end div { display: flex; flex-wrap: wrap; gap: var(--tight) var(--step); margin-top: var(--near); }
+
+  /* the paper beside the window: what is done, a line at a time */
+  .paper {
+    padding: 10px 16px; border-radius: 4px; background: var(--paper); color: var(--ink);
+    box-shadow: var(--slip-shadow); font-size: var(--type-note); line-height: 1.45;
   }
-  .physician .column { padding-block: var(--between) max(17vw, 170px); }
-  .physician blockquote { font-size: var(--type-line); line-height: 1.22; letter-spacing: -.015em; }
-  .physician b { color: var(--heading); font-weight: 600; }
-  .physician .price { margin-top: var(--apart); font-size: var(--type-lead); }
-  @media (prefers-color-scheme: dark) { .physician { background-image: url("/img/coast-meadow-night.svg"); } }
+  .paper li { padding-block: 7px; }
+  .paper li + li { border-top: 1px solid var(--paper-line); }
+  .paper .fine { color: var(--ink-quiet); }
 
-  /* THE EXAM ROOM: one visit, from rooming to its note */
-  .exam-room { background: var(--sand); }
+  /* WHY IT EXISTS: the physician's sentence and the two it is about, on the drawing's own ground, with room around */
+  .why { background: var(--garden); }
+  .why .column { display: grid; gap: var(--far); padding-block: var(--between) calc(1.5 * var(--between)); }
+  .why blockquote p { font-size: var(--type-small-place); line-height: 1.4; }
+  .why b { display: block; margin-bottom: .5em; }
+  .why img { max-width: 45rem; border-radius: var(--round); }
 
-  /* THE AI: its words in Voluta wear this tint */
-  .scribe { background: var(--mid-morning); }
-  /* room for the tint between two lines, so that it covers no letter of the next one */
-  .scribe h2 { line-height: 1.32; }
-  mark {
-    padding: 0 .12em; background: var(--tint); color: var(--tint-ink);
-    border-bottom: .06em dashed var(--tint-line); border-radius: .08em;
+  /* THE REST OF VOLUTA, a line a room, then three whole windows of it, each opened by a press */
+  .today, .screens { background: var(--sand); }
+  .today .column { display: grid; gap: var(--apart); padding-block: var(--between) var(--far); }
+  .screens .column { padding-bottom: calc(1.5 * var(--between)); }
+  :is(.today, .screens) h2 { font-size: var(--type-line); line-height: 1.12; }
+  .screens p { margin-top: var(--near); color: var(--quiet); }
+  .parts { display: grid; gap: var(--step) var(--far); }
+  .parts dt { font-size: var(--type-lead); font-weight: 600; }
+  .parts dd { color: var(--quiet); }
+  .screens details { padding-block: var(--tight); border-bottom: 1px solid var(--quiet); }
+  summary {
+    display: flex; align-items: center; gap: var(--near); min-height: 52px;
+    color: var(--link); font-size: var(--type-lead); font-weight: 600; cursor: pointer; list-style: none;
   }
-  .nevers { font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  /* the second content is the same sign with nothing for a screen reader to say, where the browser knows how */
+  summary::before {
+    content: "+"; content: "+" / "";
+    width: .7em; font-size: var(--type-plus); font-weight: 400; line-height: 1;
+  }
+  details[open] > summary::before { content: "\2013"; content: "\2013" / ""; }
+  summary span { text-decoration: underline; text-underline-offset: .25em; }
+  /* a whole window of Voluta on its own white slip, its caption in line with the start of its lines */
+  .slip {
+    margin-block: var(--near) var(--apart); padding: var(--near) 0; overflow: hidden;
+    border-radius: var(--round); background: var(--slip); box-shadow: var(--slip-shadow); color: var(--ink-on-light);
+  }
+  .slip img { mix-blend-mode: multiply; }
+  .slip figcaption { margin: var(--near) 8px 0; font-size: var(--type-caption); line-height: 1.4; text-wrap: balance; }
+  /* a phone's window of Voluta is never drawn much larger than on a phone */
+  @media (max-width: 43.75em) { .slip { max-width: 500px; } }
 
-  /* THE AFTERNOON: the results that came in */
-  .afternoon, .back-office { background: var(--sand); }
-  .back-office { scroll-margin-top: var(--far); }
-  .back-office .stop { padding-top: 0; }
-
-  /* THE BACK OFFICE, as the sun goes down, and the last note */
-  .sundown { background: var(--sundown); }
-  .logs { display: grid; gap: var(--step) var(--apart); font-size: var(--type-small-place); }
-  .evening { background: var(--evening); }
-  .facts { display: grid; gap: var(--apart) var(--far); margin-top: var(--near); }
-  .facts li { display: grid; gap: var(--tight); align-content: start; }
-
-  /* WHERE EACH PART STANDS: on dry sand, in the surf, and under the water. The three bands are plain grounds that grow
-     with their words; the drawing gives only the joins between them, each a named view of one file. */
-  .shore { background: var(--evening); }
-  .shore .column { padding-block: var(--far); }
-  /* The style repeats each view's shape because a browser may measure the whole file, not the view. */
-  .band-edge img { aspect-ratio: 780 / 90; }
-  .band-edge .break { aspect-ratio: 780 / 344; }
-  .band-edge .waterline { aspect-ratio: 780 / 140; }
-  .dry { background: var(--beach); }
-  .surf { background: var(--surf); }
-  .under { background: var(--deep-water); }
-  .parts { display: grid; gap: var(--tight) var(--far); margin-top: var(--apart); }
-  .parts + h3 { margin-top: var(--far); }
-
-  /* FIVE QUESTIONS */
-  .questions { background: var(--deep-water); }
-  .questions .column { display: grid; gap: var(--apart); padding-block: var(--between); }
-  .questions details { border-top: 1px solid var(--quiet); padding-block: var(--tight); }
-  .questions summary { width: 100%; font-size: var(--type-lead); }
-  /* the answers stand under their questions' words, not under the sign that opens them */
-  .questions details p { max-width: 60ch; padding: 0 0 var(--near) calc(1.05 * var(--type-lead) + var(--near)); }
-
-  /* THE PILOT LIST, at dusk */
+  /* THE DOOR, at dusk: the invitation, the form, and what anyone asks first. The section's ground is the color its
+     drawing's sky begins in, and the next one's the color it ends in, so that the evening is one place. */
   .pilot { background: var(--dusk); }
+  .scene { display: block; }
   .pilot .column {
     position: relative; z-index: 1; display: grid; gap: var(--far); align-items: start; padding-top: var(--between);
   }
-  .pilot .ask { display: grid; gap: var(--apart); }
-  /* narrow enough to stay clear of the moon and its light on the water */
-  .pilot .lead { max-width: 18em; }
-  .pilot .ask a { color: var(--words); }
+  .ask, .answers { display: grid; gap: var(--step); max-width: 30em; }
+  .answers h3 { font-size: var(--type-lead); line-height: 1.3; }
   .form {
     display: grid; gap: var(--step); padding: clamp(20px, 3vw, 36px); border-radius: var(--round);
-    background: var(--form);
+    background: var(--paper);
   }
   /* each keeps its own height: an error under one field moves nothing beside it */
   .pair {
@@ -633,22 +627,25 @@
     align-items: start;
   }
   .form label { display: grid; gap: var(--tight); scroll-margin-top: var(--near); font-weight: 600; }
-  .form label span { color: var(--form-quiet); font-weight: 400; }
+  .form label span { color: var(--quiet); font-weight: 400; }
   .form :is(input, select, textarea) {
     width: 100%; min-height: 50px; padding: 10px 12px;
     border: 1px solid var(--form-line); border-radius: 6px;
-    background: var(--form); color: inherit; font: inherit; font-weight: 400;
+    background: var(--paper); color: inherit; font: inherit; font-weight: 400;
   }
   /* Its arrow is drawn here: Safari's engine paints its own gray box over the form's color. There a long choice would
      run past the box, too, and make the page wider, if it were not cut. */
   .form select {
     padding-right: 34px; appearance: none; overflow: hidden; text-overflow: ellipsis;
     background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 18px center / 6px 6px no-repeat,
-      linear-gradient(135deg, currentColor 50%, transparent 50%) right 12px center / 6px 6px no-repeat var(--form);
+      linear-gradient(135deg, currentColor 50%, transparent 50%) right 12px center / 6px 6px no-repeat var(--paper);
   }
   .form [aria-invalid="true"] { border: 2px solid var(--form-wrong); }
   .form .wrong { margin-top: var(--tight); color: var(--form-wrong); font-size: var(--type-note); }
-  .form .note { color: var(--form-quiet); font-size: var(--type-note); }
+  .form .note { color: var(--quiet); font-size: var(--type-note); }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--near) var(--step); }
+  /* what a screen reader hears when it changes: empty, it stays where its words will be heard, but takes no room */
+  [role="status"]:empty { position: absolute; }
 
   /* THE DAY'S LAST WORDS, on the hill under the clinic, in the color of its windows; each sentence keeps together */
   .last-words {
@@ -659,15 +656,14 @@
   .last-words span { display: inline-block; }
 
   /* ACCESSIBILITY AND PRIVACY, whole */
-  .notices { background: var(--hill); }
+  .notices, footer { background: var(--hill); }
   .notices .column { display: grid; gap: var(--between); padding-block: var(--between); }
-  .notices article {
-    display: grid; gap: var(--near); align-content: start; scroll-margin-top: var(--apart); font-size: var(--type-note);
-  }
-  .notices h3 { margin-top: var(--near); color: var(--words); font-size: var(--type-body); letter-spacing: 0; }
+  .notices article { display: grid; gap: var(--near); align-content: start; font-size: var(--type-note); }
+  .notices h2 { font-size: var(--type-long-word); }
+  .notices h3 { margin-top: var(--near); color: var(--words); font-size: var(--type-body); }
   .notices ul { display: grid; gap: var(--near); padding-left: 1.1em; list-style: disc; }
   .dated { color: var(--quiet); }
-  footer { background: var(--hill); font-size: var(--type-note); }
+  footer { font-size: var(--type-note); }
   footer .column {
     display: grid; gap: var(--near); padding-block: var(--far); border-top: 1px solid var(--pale-quiet);
   }
@@ -679,129 +675,109 @@
      layout they have room for. 43.75em, 700 px, is also where every <picture> below leaves its phone cut: change
      them together. A window of Voluta has a tablet's cut from there to 64em, 1024 px. */
   @media (min-width: 43.8125em) {
-    .menu { left: auto; }
-    .band-edge img { aspect-ratio: 1600 / 90; }
-    .band-edge .break { aspect-ratio: 1600 / 328; }
-    .band-edge .waterline { aspect-ratio: 1600 / 140; }
-    /* Here most windows show the whole coast, so both posters are as tall as the taller one: the press leaves the coast
-       where it stood, and only the light changes. */
-    .coast { display: grid; grid-auto-rows: 1fr; }
-    /* the sun stands left of its birds and boat here, and the words keep to the left of them all, and of the clouds */
-    .poster .scene img { height: calc(100% - 52 * var(--larger)); object-fit: cover; object-position: 78% 100%; }
-    .poster .lead { max-width: 20.5em; }
-    .poster .lead span { display: block; }
-    .poster .column { padding-bottom: 25rem; }
-    .buttons { gap: var(--step); font-size: inherit; }
-    .in-development { max-width: 21em; }
-    .meaning { grid-template-columns: repeat(3, 1fr); }
-    .logs, .parts, .facts { grid-template-columns: repeat(2, 1fr); }
-
-    /* the six boards side by side; in a window too narrow for a long name they grow by a line */
-    .signs { inset: auto 1.69cqw 9.5cqw; grid-template-columns: repeat(6, 13.75cqw); gap: 2.81cqw; align-items: end; }
-    /* :nth-child(n) is every board, written so to outrank the phone's rule for every second one */
-    .signs li:nth-child(n) {
-      width: auto; min-height: max(3.375cqw, 2.75rem); margin-left: 0; padding-inline: .3em; border-radius: .87cqw;
-      font-size: var(--type-sign-in-a-row);
+    :root {
+      --type-headline: clamp(2.5rem, min(5.6vw, 9.6vh), 5.25rem);
+      --bar-rest: 1rem;
+      --air: clamp(.5rem, 13vh - 4.5rem, 3.5rem);
     }
-    .signs li:nth-child(2) { margin-bottom: .875cqw; }
-    .signs li:nth-child(3) { margin-bottom: 1.375cqw; }
-    .signs li:nth-child(4) { margin-bottom: 1.125cqw; }
-    .signs li:nth-child(5) { margin-bottom: .625cqw; }
-    .signs li:nth-child(6) { margin-bottom: 1.875cqw; }
+    /* the tree stands behind the links, so they have a ground of their own */
+    .top nav {
+      padding-inline: var(--apart); border-radius: var(--pill); background: var(--paper);
+      border: 1px solid var(--paper-line);
+    }
+    .words p { font-size: var(--type-lead); }
+    .words :is(h1, p) { max-width: calc(50% + 19vw); } /* the tree begins at 69vw */
+    .words a { max-width: 39vw; } /* and the house beside it at 44vw */
+    .clinic { margin-top: max(1.125rem - 29.875%, -21.875% - 6rem); }
+    .lamps { left: 50%; top: 39.806%; width: 51.25%; }
+    .stage { min-height: 22.5vw; margin-top: -22.5%; }
+    .visit button { width: fit-content; }
+    .patient { display: grid; grid-template-columns: auto minmax(6em, 1fr) auto; }
+    .patient .sub { grid-area: 2 / 2; }
+    .patient button { grid-area: 1 / 3 / span 2; align-self: center; margin-top: 0; }
+    .where { grid-column: 2 / -1; }
+    .where p { text-wrap: wrap; } /* "just now" stays beside the room, and the sign goes under it */
+    .boxes { grid-template-columns: 1fr 1fr; }
+    .boxes > div { display: grid; grid-template-rows: auto 1fr; }
+    .parts { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media (min-width: 62.5em) {
-    /* A poster stops short of the window's foot, so that what comes next is seen at once: the sunrise rising over the
-       dawn, then the schedule hanging over the sunrise. In a low window it stays tall enough for its birds, boat, sun
-       and moon to keep clear of the words. */
-    .poster { min-height: calc(max(490px + 25vw, 100svh - 60px) + 52 * var(--larger)); }
-    .poster .scene img { object-position: 42% 100%; }
-    .poster .column { padding-block: calc(var(--under-bar) + 12px) 0; }
-    .poster .lead, .in-development { max-width: none; }
+    .stage {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--far); align-items: start;
+      width: min(var(--page), 100% - 2 * var(--side)); max-width: none;
+    }
+    .visit { grid-area: 1 / 2; }
+    /* the story goes down the page beside a long note */
+    .paper { grid-area: 1 / 1; max-width: 25rem; position: sticky; top: calc(var(--bar) + var(--near)); }
+    .why .column {
+      grid-template-columns: 1fr 1.15fr; gap: clamp(48px, 6vw, 88px); align-items: center;
+      padding-block: calc(1.5 * var(--between)) calc(2 * var(--between));
+    }
+    .parts { grid-template-columns: repeat(4, 1fr); }
     .slip { padding-inline: var(--near); }
-    .logs { grid-template-columns: repeat(3, auto); }
-
-    .stop { grid-template-columns: clamp(9.5rem, 17vw, 13.5rem) 1fr 1.2fr; column-gap: var(--far); }
-    .stop > h2 { grid-column: 2 / -1; }
-    .stop > .who { grid-row: 1 / span 2; }
-    .stop > :is(.who, h2) { align-self: baseline; }
-    .stop > .tell { grid-column: 2; }
-    .stop > .beside { grid-column: 3; }
-    /* a window takes the whole width, and the words over it what they can fill */
-    .stop > .slip { grid-column: 1 / -1; margin-top: var(--near); }
-    .stop:has(> .slip) > .tell { grid-column: 2 / -1; max-width: 38em; }
-    .stop > .wide { grid-column: 2 / -1; }
-    .questions .column { grid-template-columns: 1fr 1.6fr; }
-    .notices .column { grid-template-columns: 1fr 1fr; }
     /* The drawing lies at the foot, never larger than whole, and the color its sky begins in goes on above it. The
        bright bands of that sky begin 34.6vw over the foot, so words that end 35vw over it never stand on them, however
-       many or large they are. */
-    .pilot .column { grid-template-columns: 1.2fr 1fr; padding-bottom: var(--between); }
-    .pilot .ask { padding-bottom: calc(35vw - var(--between)); }
-    /* large words stop short of the moon */
-    .pilot .lead { max-width: min(18em, 40vw); }
+       many or large they are; and they stop short of the moon. */
+    .pilot .column {
+      grid-template: auto 1fr / 1.2fr 1fr; padding-bottom: var(--between);
+    }
+    .ask, .answers { max-width: min(30em, 40vw); }
+    .answers { grid-area: 2 / 1; padding-bottom: calc(35vw - var(--between)); }
+    .form { grid-area: 1 / 2 / span 2; }
     .pilot .scene { position: absolute; inset: auto 0 0; height: min(100%, 62.5vw); }
     .pilot .scene img { height: 100%; object-fit: cover; object-position: 50% 100%; }
+    .notices .column { grid-template-columns: 1fr 1fr; }
   }
 
-  @media (min-width: 72.5em) {
-    .menu-button { display: none; }
-    /* a list left open as a tablet is turned stays a list until it is closed */
-    .menu:not(:popover-open) {
-      position: static; display: flex; gap: var(--apart); padding: 0; overflow: visible; background: none;
-      box-shadow: none;
-    }
-    .menu a { gap: var(--tight); }
+  /* ALL THAT MOVES AT A PRESS: the light, one room on, and the paper's new line. On a printed page, and with no script
+     to press with, those lines would fade in unasked. */
+  @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .lamps g { transition: opacity .4s; }
+    .paper li { animation: written .2s; }
+    @keyframes written { from { opacity: 0; } }
   }
 
-  /* PAPER, AND A READER'S OWN HIGH CONTRAST: the drawings go, the words and the real screens stay. */
+  /* PAPER, AND A READER'S OWN HIGH CONTRAST: the coast goes, the words, the people and the real screens stay. */
   @media print, (forced-colors: active) {
-    .scene, .band-edge, .rise::before, .top::after { display: none; }
-    .coast { display: block; }
-    .poster, .physician { min-height: 0; }
-    .physician { background-image: none; }
-    .poster .column, .physician .column { padding-bottom: var(--far); }
-    .pilot .ask { padding-bottom: 0; }
-    /* with the drawings gone there is no coast to keep in its place, so a link to it stops under the top bar, too */
-    .sunrise { scroll-margin-top: var(--near); }
-    .sunrise .column { padding-top: 0; }
+    .clinic, .scene, .rise::before { display: none; }
+    .stage { min-height: 0; margin-top: var(--apart); }
+    .answers { padding-bottom: 0; }
     /* taller lines: high contrast lays a plate behind each one, and it would cut the letters above it */
     .last-words { padding-top: var(--between); line-height: 1.5; }
     /* the browser's own arrow: high contrast takes the drawn one away */
     .form select { appearance: auto; }
-    .today .slip, .stop + .path { margin-top: 0; }
-    .signs {
-      position: static; width: min(var(--page), 100% - 2 * var(--side)); margin: 0 auto var(--far);
-      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--near);
-    }
-    .signs li:nth-child(n) { width: auto; min-height: 3rem; margin: 0; border: 1px solid; font-size: var(--type-note); }
     .slip { forced-color-adjust: none; }
   }
   @media print {
     @page { margin: 14mm; }
     /* section[class] outranks each part's own ground */
-    html, body, section[class], footer, .deep, .dry, .surf, .under { background: #FFFFFF; }
-    body, .deep, .dry {
-      --words: #000000; --quiet: #333333; --link: #000000; --heading: #000000; --installed: #000000; --testing: #000000;
-      --board: #FFFFFF; --on-board: #000000; --window: #000000;
+    html, body, section[class], footer, .deep, .words, .form { background: #FFFFFF; }
+    body, .deep, .form {
+      --words: #000000; --quiet: #333333; --link: #000000; --heading: #000000; --window: #000000;
     }
     /* the serpent's time is up, whatever the moment, and it does not start again when the paper is done */
     .logo { --opening: 3.75s -3.75s backwards; }
     /* the top bar stands above the first words here, not over them */
     .top { position: static; background: none; }
-    .dawn .column { padding-top: 0; }
-    /* nothing here can be pressed on paper; the address to write to stands beside the form's place */
-    .menu, .menu-button, .buttons, .skip, .form, summary::before, footer nav { display: none; }
-    .column { width: auto; }
-    .stop, .today, :is(.physician, .shore, .questions, .pilot, .notices) .column { padding-block: var(--apart); }
-    .slip { box-shadow: none; border: 1px solid #999999; }
+    .first .words .column { padding-top: var(--near); }
+    /* nothing here can be pressed on paper; of the form, only the address to write to is left */
+    :is(.top, footer) nav, .skip, .end div, summary::before, .form > :not(.send), .send .button { display: none; }
+    .column, .stage { width: auto; max-width: none; }
+    .visit, .paper, .slip, .message { border: 1px solid #999999; box-shadow: none; }
+    .visit { overflow: visible; }
+    .message { background: none; color: #000000; }
+    .form { padding: 0; }
+    .why img { max-width: 9cm; margin-top: var(--near); }
+    .slip img { max-height: 17cm; object-fit: contain; }
     /* a grid broken across two sheets can lay one row over the next, so what is long runs as plain text */
-    .stop, .tell, .pilot .column, .pilot .ask, .notices :is(.column, article, ul) { display: block; }
-    :is(.stop, .tell, .ask, article) > * + *, .notices li + li { margin-top: var(--near); }
+    section[class] .column { display: block; padding-block: var(--apart); }
+    .ask, .answers, .notices :is(article, ul) { display: block; }
+    :is(.column, .ask, .answers, article) > * + *, .notices li + li { margin-top: var(--near); }
     article + article { margin-top: var(--far); }
-    figure, li, h2, .who, .physician { break-inside: avoid; }
-    .who, h2, h3 { break-after: avoid; }
-    /* the exact limits are on paper too, open or not */
+    details, li, h2, .panel, .why, .parts { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    /* the real screens are on paper too, open or not */
     details::details-content { display: block; content-visibility: visible; }
   }
 </style>
@@ -833,505 +809,489 @@
         <path class="left-arm" d="M8.2 9.6L22.6 54.4"/>
       </svg><span aria-hidden="true">oluta</span>
     </a>
-    <button class="menu-button" type="button" popovertarget="menu">Menu</button>
-    <!-- Each place wears the icon it has in Voluta itself. -->
-    <nav class="menu" id="menu" popover aria-label="On this page">
-      <a href="#front-desk"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="16" rx="2"/>
-        <path d="M3 10h18M8 3v4M16 3v4"/></svg>Front desk</a>
-      <a href="#exam-room"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-2"/>
-        <circle cx="19" cy="12" r="2"/></svg>Exam room</a>
-      <a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9"/></svg>Results</a>
-      <a href="#back-office"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>Back office</a>
-      <a href="#security"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5l8-3zM9 12l2 2 4-4"/></svg>Security</a>
-      <a href="#built"><svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="3"/>
-        <path d="M8 12l3 3 5-6"/></svg>What is built</a>
+    <nav aria-label="Places on this page">
+      <a href="#visit">Try a visit</a>
+      <a href="#screens">The real screens</a>
+      <a href="#pilot">Write to us</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-
-<div class="coast">
-<section class="poster dawn" aria-labelledby="dawn-title">
-  <picture class="scene">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-dawn-phone-night.svg" width="725" height="1000">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-dawn-night.svg">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-dawn-phone.svg" width="725" height="1000">
-    <img src="/img/coast-dawn.svg" width="1600" height="1000" alt="" fetchpriority="high">
-  </picture>
-  <div class="column">
-    <h1 id="dawn-title"><span>The clinic day</span> <span>you trained for.</span></h1>
-    <p class="lead"><span>Voluta is one electronic health record for primary care: front desk, exam room and back
-      office.</span>
-      <span>Our goal: time with patients, not screens.</span></p>
-    <p class="buttons">
-      <a class="button" href="#day">Start the clinic day</a>
-      <a class="button second" href="#pilot">Join the pilot list</a>
-    </p>
-    <p class="in-development">In development. California practices are invited to help shape it.</p>
-  </div>
-</section>
-
-<section class="poster sunrise rise" id="day" aria-labelledby="day-title">
-  <!-- loaded with the page, not when it comes near: the button above shows it at once -->
-  <picture class="scene">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-sunrise-phone-night.svg" width="725" height="1000">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-sunrise-night.svg">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-sunrise-phone.svg" width="725" height="1000">
-    <img src="/img/coast-sunrise.svg" width="1600" height="1000" alt="">
-  </picture>
-  <div class="column">
-    <h2 id="day-title"><span>Good morning, team.</span> <span>Let’s start our day.</span></h2>
-    <p class="lead">First, the schedule: who is here, and where each visit stands.</p>
-  </div>
-</section>
-</div>
-
-<section class="field deep" aria-labelledby="labels-title">
-  <div class="column today">
-    <figure class="slip">
-      <p>This morning’s schedule</p>
-      <picture>
-        <source media="(max-width: 43.75em)" srcset="/img/schedule-phone.webp" width="780" height="1520">
-        <source media="(max-width: 64em)" srcset="/img/schedule-tablet.webp" width="1668" height="1520">
-        <img src="/img/schedule.webp" width="2560" height="1360" loading="lazy" alt="Voluta’s schedule on Thursday
-          morning, December 24. Each visit has its time, a pretend patient, the kind of visit and where it stands:
-          the first is in rooming, the second checked in, the third arrived. A strip above says: Practice mode.
-          Pretend patients only.">
-      </picture>
-      <figcaption>Pretend patients, Dec 24, 2026</figcaption>
-    </figure>
-    <div>
-      <h2 id="labels-title">Each part of Voluta has a label.</h2>
-      <ul class="meaning" role="list">
-        <li><b class="label installed">Installed</b> On our server, used with pretend patients only. In no clinic
-          yet.</li>
-        <li><b class="label testing">In testing</b> Built, and still being proven.</li>
-        <li><b class="label">Planned</b> Not built yet, or not connected yet.</li>
-      </ul>
-      <details class="more">
-        <summary><span>More about the labels</span></summary>
-        <ul>
-          <li>Installed: on the server we run, in Google’s cloud, with automated tests.</li>
-          <li>In testing: built. Our automated tests run it with stand-ins for outside services, or it has no test of
-            its own screens yet.</li>
-          <li>Planned: not built yet, or built and not connected to anyone outside the clinic.</li>
-        </ul>
-      </details>
+<section class="first" aria-labelledby="headline">
+  <div class="words">
+    <div class="column">
+      <h1 id="headline"><span>It’s your practice.</span> <span>Run all of it in one place.</span></h1>
+      <p>An electronic health record for primary care practices.</p>
+      <p><a href="#pilot">In development. Inquire within.</a></p>
     </div>
   </div>
-</section>
 
-<section class="morning rise" aria-labelledby="huddle-title">
-  <div class="column stop">
-    <p class="who">Medical assistant and physician</p>
-    <h2 id="huddle-title">The huddle: what each visit still needs.</h2>
-    <div class="tell">
-      <p class="label installed">Installed</p>
-      <details class="more">
-        <summary><span>More about the huddle</span></summary>
-        <p>It lists care that is due, results not yet reviewed, referrals still open, insurance not checked, and
-          orders waiting for a signature. It works by fixed rules, not AI. The plan from the last visit is in each
-          patient’s Visit prep, ready to print.</p>
-      </details>
-    </div>
-    <figure class="slip">
-      <p>Huddle, under Work queues</p>
-      <picture>
-        <source media="(max-width: 43.75em)" srcset="/img/huddle-phone.webp" width="780" height="1520">
-        <source media="(max-width: 64em)" srcset="/img/huddle-tablet.webp" width="1668" height="1520">
-        <img src="/img/huddle.webp" width="2560" height="1360" loading="lazy" alt="The huddle for Thursday, December
-          24, as a medical assistant sees it. For each visit, a pretend patient, the reason and what the chart says to
-          prepare: 1 result not reviewed, insurance not checked in the last 30 days, care due, screenings due, a
-          referral open.">
-      </picture>
-      <figcaption>Pretend patients, Dec 24, 2026</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="morning" id="front-desk" aria-labelledby="front-desk-title">
-  <div class="column stop">
-    <p class="who">Front desk</p>
-    <h2 id="front-desk-title">One status moves with the visit.</h2>
-    <p class="tell">The front desk checks the patient in. The signs below show each step.</p>
-    <p class="beside">In the patient portal, adults check in online, read their record and ask for refills.</p>
-    <div class="tell wide">
-      <p class="label installed">Installed</p>
-      <details class="more">
-        <summary><span>More about the portal</span></summary>
-        <p>Adult patients also message the clinic, ask for appointments and answer questionnaires. A patient is
-          invited by email, after confirming the address.</p>
-      </details>
-    </div>
-  </div>
-  <div class="path">
-    <picture class="scene">
+  <div class="clinic">
+    <picture>
       <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-        srcset="/img/coast-path-phone-night.svg" width="780" height="1400">
-      <source media="(prefers-color-scheme: dark)" srcset="/img/coast-path-night.svg">
-      <source media="(max-width: 43.75em)" srcset="/img/coast-path-phone.svg" width="780" height="1400">
-      <img src="/img/coast-path.svg" width="1600" height="900" loading="lazy" alt="">
+        srcset="/img/clinic-phone-night.svg" width="780" height="1600">
+      <source media="(prefers-color-scheme: dark)" srcset="/img/clinic-desk-night.svg">
+      <source media="(max-width: 43.75em)" srcset="/img/clinic-phone.svg" width="780" height="1600">
+      <img src="/img/clinic-desk.svg" width="1600" height="1030" alt="" fetchpriority="high">
     </picture>
-    <ol class="signs" role="list">
-      <li>Arrived</li>
-      <li>Checked in</li>
-      <li>Rooming in process</li>
-      <li>Ready for physician</li>
-      <li>With physician</li>
-      <li>Visit complete</li>
-    </ol>
+    <!-- Each room's lamp, with the window's bars and sill again over it, in the drawing's own measures. Its light on
+         the ground begins below the bushes that stand before it. -->
+    <svg class="lamps" viewBox="800 440 820 320" aria-hidden="true">
+      <g class="now" data-room="front-desk">
+        <path class="glow" d="M844 646V540A76 76 0 0 1 996 540V646Z"/>
+        <path class="spill" d="M880 665H941L1012 757C973 757 936 744 917 720ZM949 665H1000L1016 683H1026L1059 720C1078
+          744 1060 757 1021 757Z"/>
+        <path class="lamp" d="M862 628V540A58 58 0 0 1 978 540V628Z"/>
+        <circle class="lamp-near" cx="900" cy="544" r="26"/>
+        <path class="inside" d="M862 600H978V628H862ZM898 483H902V518L916 534H884L898 518ZM930 568H964V590H950V600H944
+          V590H930Z"/>
+        <path class="bars" d="M862 628V540A58 58 0 0 1 978 540V628ZM920 482V628M862 540H978"/>
+        <path class="sill" d="M854 628H986V637H854Z"/>
+      </g>
+      <g data-room="room-2">
+        <path class="glow" d="M1156 516H1304V636H1156Z"/>
+        <path class="spill" d="M1190 675H1246L1300 736H1224ZM1256 675H1312L1388 736H1312Z"/>
+        <path class="lamp" d="M1174 534H1286V618H1174Z"/>
+        <circle class="lamp-near" cx="1204" cy="562" r="20"/>
+        <path class="inside" d="M1192 618V600H1240L1262 574Q1268 568 1274 574L1250 606V618ZM1200 534H1208V552H1216L1220
+          562H1188L1192 552H1200Z"/>
+        <path class="bars" d="M1174 534H1286V618H1174ZM1230 534V618"/>
+        <path class="sill" d="M1168 618H1292V626H1168Z"/>
+      </g>
+      <g data-room="back-office">
+        <path class="glow" d="M1396 530H1528V628H1396Z"/>
+        <path class="spill" d="M1449 674H1500L1546 708H1488ZM1510 674H1561L1616 708H1558Z"/>
+        <path class="lamp" d="M1412 544H1512V612H1412Z"/>
+        <circle class="lamp-near" cx="1482" cy="586" r="18"/>
+        <path class="inside" d="M1416 566H1460V570H1416ZM1420 552H1426V566H1420ZM1428 549H1435V566H1428ZM1437 553H1442
+          V566H1437ZM1468 572L1492 562L1500 576L1474 584ZM1494 570L1500 568L1504 612H1498Z"/>
+        <path class="bars" d="M1412 544H1512V612H1412ZM1462 544V612"/>
+        <path class="sill" d="M1407 612H1517V619H1407Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The visit is written out here once, in its own order, and reads so with no script. The script then shows one step
+       at a time: data-at names the steps a part is there for, data-from the step it is there from, data-scene our words
+       that open a scene, data-work what is next to do, data-heard what a voice reader is told. What only a script can
+       use or fill, and what would tell the end too soon, is hidden until then. -->
+  <div class="stage column">
+    <div class="visit" id="visit" role="group" aria-label="A pretend visit">
+      <ol class="rooms" role="list">
+        <li class="now" data-room="front-desk">Front desk <b hidden>Now</b></li>
+        <li data-room="room-2">Room 2 </li>
+        <li data-room="back-office">Back office </li>
+      </ol>
+
+      <div class="ours" data-scene data-at="arrived" data-heard>
+        <p>You are the front desk. Your 10:20 is here. Check her in.</p>
+      </div>
+      <div class="panel patient">
+        <p class="mono whole">10:20 AM</p>
+        <p><b>Sample, Lena</b> <span class="whole">· 68 y</span></p>
+        <p class="sub">Office visit</p>
+        <div class="where">
+          <p data-at="arrived">At the front desk <span class="pill arrived">Arrived</span></p>
+          <p data-at="rooming" hidden>Room 2<span class="with">, with the medical assistant <span
+            class="whole">· just now</span></span> <span class="pill rooming">Rooming in process</span></p>
+          <p data-at="ready" hidden>Room 2<span class="with">, waiting for the physician <span
+            class="whole">· just now</span></span> <span class="pill">Ready for physician</span></p>
+          <p data-at="note signing" hidden>Room 2<span class="with">, with the physician <span
+            class="whole">· just now</span></span> <span class="pill with-physician">With physician</span></p>
+          <p data-at="billing done" hidden>Left <span class="pill complete">Visit complete</span></p>
+        </div>
+        <button type="button" data-press="next" data-at="arrived" data-work hidden>Mark checked in</button>
+        <button type="button" data-press="next" data-at="ready" data-work hidden>Start note</button>
+      </div>
+
+      <div class="ours" data-scene data-at="rooming" data-heard>
+        <h2>She says it once.</h2>
+        <p>Now you are the medical assistant. We typed what she said.</p>
+      </div>
+      <div class="panel" data-at="rooming note">
+        <h3 data-at="rooming">Chief complaint: why the patient is here, in their words</h3>
+        <dl class="boxes">
+          <div>
+            <dt>Chief complaint
+              <span class="sub" data-at="note">From check-in · Test Assistant · in the note</span></dt>
+            <dd class="box">"My morning sugars are up." Diabetes, heart and kidney follow-up</dd>
+          </div>
+          <div>
+            <dt><span data-at="rooming">Brief HPI (optional)</span>
+              <span data-at="note" hidden>History of present illness</span>
+              <span class="sub" data-at="note">From rooming · Test Assistant · in the note</span></dt>
+            <dd class="box">Morning sugars 160 to 200 at home. Missed evening metformin while traveling.</dd>
+          </div>
+        </dl>
+        <button type="button" data-press="next" data-at="rooming" data-work hidden>Save</button>
+        <p class="sub" data-at="rooming">It becomes the reason for visit and fills the chief complaint in the
+          physician's note. The brief HPI goes into today's visit note.</p>
+      </div>
+
+      <div class="ours" data-scene data-at="ready note">
+        <h2 data-at="note" data-work tabindex="-1">Her words got here first.</h2>
+        <p><span data-heard>Now you are the physician.</span>
+          <span data-at="note" data-heard hidden>Tick what you treated, refresh the note, sign it. We typed the
+            plans.</span></p>
+      </div>
+      <p class="message" data-at="note" data-heard>This continues the visit note Test Assistant started in rooming.
+        It is still a draft.</p>
+      <div class="panel problems" data-at="note" hidden>
+        <h3>Problem list</h3>
+        <p class="sub">Tick only the diagnoses addressed today.</p>
+        <p class="message" data-message="nothing-ticked" data-heard>Tick at least one diagnosis in the problem list for
+          this visit before signing. It becomes the billing diagnosis.</p>
+        <ul class="ticks" role="list"></ul>
+      </div>
+      <div class="panel charges" data-at="note" hidden>
+        <h3>Charges for this visit</h3>
+        <ol class="ticked" role="list"></ol>
+        <p class="sub">None yet.</p>
+      </div>
+      <button class="refresh" type="button" data-press="refresh" data-at="note" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.3 10A8 8 0 0 1 19.2 8.6M20.2 4.7l-1 3.9-3.6-1.7M19.7 14A8 8 0 0 1 4.8 15.4M3.8 19.3l1-3.9 3.6
+            1.7"/>
+        </svg>Refresh note</button>
+      <p class="message" data-message="matches" data-heard hidden>The note already matches the problem list.</p>
+      <p class="message" data-message="refreshed" data-heard hidden>Note refreshed. <span>Added: <span></span>.</span>
+        <span>Taken out, no longer ticked: <span></span>.</span></p>
+      <div data-plans>
+        <div class="panel">
+          <p>Problems addressed this visit:</p>
+          <div class="plan">
+            <p># <span data-name>Type 2 diabetes mellitus with diabetic chronic kidney disease</span>
+              (<span data-code>E11.22</span>)</p>
+            <p>Above goal after missing evening metformin while traveling. Back on usual doses. A1c in 2 weeks, then
+              decide treatment. Calls if sick or above 240.</p>
+          </div>
+          <div class="plan">
+            <p># <span data-name>Chronic systolic (congestive) heart failure</span>
+              (<span data-code>I50.22</span>)</p>
+            <p>No swelling or shortness of breath; weight steady. Weighs every morning; calls if up 3 pounds in a day,
+              5 in a week, or breathless.</p>
+          </div>
+          <div class="plan">
+            <p># <span data-name>Chronic kidney disease, stage 3b</span> (<span data-code>N18.32</span>)</p>
+            <p>Blood pressure 126/74, under 130/80. Metformin stays at 1,000 mg daily, her kidney limit. Avoids
+              ibuprofen and naproxen. Kidney and potassium tests in 2 weeks.</p>
+          </div>
+        </div>
+        <p class="ours aside">No AI here: Voluta put your plans in the note, word for word.</p>
+      </div>
+      <button class="sign" type="button" data-press="sign" data-at="note" hidden>Sign and close visit</button>
+
+      <div class="panel sheet" role="group" aria-labelledby="sheet" data-at="signing">
+        <h3 id="sheet">Sign the note and submit charges</h3>
+        <p data-heard>Signing closes the visit and sends these charges to billing in the same step.</p>
+        <ol class="ticked" role="list"></ol>
+        <button type="button" data-press="next" data-at="signing" data-work hidden>Sign and submit</button>
+      </div>
+
+      <div class="ours" data-scene data-at="billing" data-heard>
+        <h2>Billing already has it.</h2>
+        <p>Now you are the biller.</p>
+      </div>
+      <div class="panel billing" data-at="billing done">
+        <p class="sub">signed by Test User, MD</p>
+        <ol class="ticked" role="list"></ol>
+        <p class="pill">Ready to bill</p>
+        <button type="button" data-press="next" data-at="billing" data-work hidden>Check claim</button>
+        <div class="answer" data-at="done" data-heard>
+          <p>READY: no blocking problems found.</p>
+          <p class="sub">This check covers missing and badly formed information. It does not know each payer's own
+            rules.</p>
+        </div>
+      </div>
+      <p class="ours aside" data-at="signing billing">In Voluta the physician also confirms the visit’s level (E/M code)
+        before signing. This copy leaves it out.</p>
+      <div class="ours end" data-at="done">
+        <h2 data-work tabindex="-1">That was your 10:20, front desk to bill.</h2>
+        <p>Four people, one place, and nothing typed twice.</p>
+        <div>
+          <a class="button" href="#pilot">Tell us about your practice</a>
+          <button class="plain" type="button" data-press="again" data-at="done" hidden>Start again</button>
+        </div>
+      </div>
+
+      <div class="ours foot">
+        <button class="plain" type="button" data-press="back" data-from="rooming" hidden>Back one step</button>
+        <p class="fine">A pretend patient. Nothing here is sent or kept. Not medical advice.</p>
+      </div>
+      <p class="unseen" role="status"></p>
+    </div>
+
+    <ul class="paper" role="list" aria-label="What is done" data-from="rooming">
+      <li data-from="rooming" data-heard><b>Front desk:</b> checked in.</li>
+      <li data-from="ready" data-heard><b>Medical assistant:</b> her words, saved once.</li>
+      <li class="fine" data-from="ready">A short copy of Voluta. Done for you: the room, vital signs, history,
+        allergies, medicines, and marking her ready.</li>
+      <li data-from="billing" data-heard><b>Physician:</b> note signed, charges with billing.</li>
+      <li data-from="done" data-heard><b>Biller:</b> claim checked.</li>
+      <li class="fine" data-from="done">Left out: the exam, orders, checkout, payment, the next booking and the visit’s
+        level.</li>
+    </ul>
   </div>
 </section>
 
-<section class="physician deep" aria-label="From the physician who designs Voluta">
+<template id="tick-line">
+  <li>
+    <label><input type="checkbox"><span><span data-name></span> <span class="mono" data-code></span></span></label>
+    <div class="typed">
+      <p class="sub">Today's assessment and plan</p>
+      <p class="box"></p>
+    </div>
+  </li>
+</template>
+<template id="ticked-line">
+  <li><b class="mono" data-code></b> <span data-name></span> <span class="sub"><span class="place">Diagnosis
+    <span></span> · </span>Selected in the problem list</span></li>
+</template>
+
+<!-- Right after the visit, not at the page's end: so it is folded into its steps before anyone sees it whole. -->
+<script>
+  // The visit's steps in their order, and the room where the light is at each: where Lena is, then where her bill is.
+  const LIGHT = {
+    arrived: 'front-desk',
+    rooming: 'room-2', ready: 'room-2', note: 'room-2', signing: 'room-2',
+    billing: 'back-office', done: 'back-office'
+  };
+  const STEPS = Object.keys(LIGHT);
+
+  // the highest lamp: Safari's engine does not come to a whole drawing
+  const lamps = document.querySelector('.lamps g');
+  const stage = document.querySelector('.stage');
+  const board = stage.querySelector('.visit');
+  const strip = stage.querySelector('.rooms');
+  const nowSign = strip.querySelector('b');
+  const plans = stage.querySelector('[data-plans]');
+  const [addedLine, takenLine] = stage.querySelectorAll('[data-message=refreshed] > span');
+  const heard = stage.querySelector('[role=status]');
+  const tickPattern = document.getElementById('tick-line');
+  const tickedPattern = document.getElementById('ticked-line');
+
+  // Paper gets the visit as the page has it written, whole and in its order, not the one step the screen is at.
+  const story = stage.cloneNode(true);
+  addEventListener('beforeprint', () => stage.replaceWith(story));
+  addEventListener('afterprint', () => story.replaceWith(stage));
+
+  // A line about a problem, made from its pattern in the page.
+  function lineOf(pattern, { name, code }) {
+    const line = pattern.content.firstElementChild.cloneNode(true);
+    line.querySelector('[data-name]').textContent = name;
+    line.querySelector('[data-code]').textContent = code;
+    return line;
+  }
+
+  // The problems, read from the note where their words stand, each with its line to tick and, under that, its plan.
+  const problems = [...stage.querySelectorAll('.plan')].map(plan => {
+    const name = plan.querySelector('[data-name]').textContent;
+    const code = plan.querySelector('[data-code]').textContent;
+    const line = lineOf(tickPattern, { name, code });
+    line.querySelector('.box').textContent = plan.lastElementChild.textContent;
+    stage.querySelector('.ticks').append(line);
+    return { plan, name, code, tick: line.querySelector('input'), typed: line.querySelector('.typed') };
+  });
+
+  // All there is to know of the visit. The problems stand in the order they were ticked, as in Voluta.
+  const start = { step: 'arrived', ticked: [], inNote: [], added: [], taken: [], message: '' };
+  let visit = start;
+
+  const stepBy = by => ({ ...visit, step: STEPS[STEPS.indexOf(visit.step) + by], message: '' });
+
+  // What each press makes of the visit.
+  const answers = {
+    next: () => stepBy(1),
+    back: () => stepBy(-1),
+    again: () => start,
+    sign: () => (visit.ticked.length ? stepBy(1) : { ...visit, message: 'nothing-ticked' }),
+    refresh() {
+      const kept = visit.inNote.filter(problem => visit.ticked.includes(problem));
+      const nowAdded = visit.ticked.filter(problem => !kept.includes(problem));
+      const nowTaken = visit.inNote.filter(problem => !kept.includes(problem));
+      return {
+        ...visit, inNote: [...kept, ...nowAdded], added: nowAdded, taken: nowTaken,
+        message: nowAdded.length + nowTaken.length ? 'refreshed' : 'matches'
+      };
+    }
+  };
+
+  function lineOfTicked(problem, index) {
+    const line = lineOf(tickedPattern, problem);
+    line.querySelector('.place span').textContent = index + 1;
+    return line;
+  }
+
+  function draw() {
+    const { step, ticked, inNote, message } = visit;
+    for (const part of stage.querySelectorAll('[data-at]')) {
+      part.hidden = !part.dataset.at.split(' ').includes(step);
+    }
+    for (const part of stage.querySelectorAll('[data-from]')) {
+      part.hidden = STEPS.indexOf(step) < STEPS.indexOf(part.dataset.from);
+    }
+    for (const part of stage.querySelectorAll('[data-message]')) part.hidden = part.dataset.message !== message;
+    for (const [line, named] of [[addedLine, visit.added], [takenLine, visit.taken]]) {
+      line.hidden = !named.length;
+      line.firstElementChild.textContent = named.map(problem => problem.name).join('; ');
+    }
+
+    for (const room of document.querySelectorAll('[data-room]')) {
+      room.classList.toggle('now', room.dataset.room === LIGHT[step]);
+    }
+    strip.querySelector('.now').append(nowSign);
+
+    for (const problem of problems) {
+      problem.tick.checked = ticked.includes(problem);
+      problem.typed.hidden = !problem.tick.checked;
+      problem.plan.hidden = !inNote.includes(problem);
+    }
+    for (const list of stage.querySelectorAll('.ticked')) list.replaceChildren(...ticked.map(lineOfTicked));
+    for (const { plan } of inNote) plan.parentElement.append(plan);
+    plans.hidden = step !== 'note' || !inNote.length;
+  }
+
+  const inSight = parts => [...stage.querySelectorAll(parts)].filter(part => !part.closest('[hidden]'));
+
+  // Brings these parts into sight, each by the shortest way and the work last, so that it is the one surely seen; and
+  // puts the reader's hand on it.
+  function leadTo(work, ...parts) {
+    for (const part of [...parts, work]) part.scrollIntoView({ block: 'nearest' });
+    work.focus({ preventScroll: true });
+  }
+
+  // Answers a press, says what is new, and leads the reader to it.
+  function answer(button) {
+    const roomBefore = LIGHT[visit.step];
+    const known = inSight('[data-heard]:not([data-message])');
+    visit = answers[button.dataset.press]();
+    draw();
+
+    const moved = LIGHT[visit.step] !== roomBefore;
+    const news = inSight('[data-heard]').filter(part => !known.includes(part));
+    if (moved) news.push(strip.querySelector('.now'));
+    heard.textContent = news.map(part => part.innerText).join(' ');
+
+    const told = inSight('[data-message]');
+    if (visit.message === 'nothing-ticked') leadTo(problems[0].tick, stage.querySelector('.problems'), ...told);
+    else if (visit.message) leadTo(button, stage.querySelector('.sign'), plans, ...told);
+    else {
+      const [work] = inSight('[data-work]');
+      leadTo(work, board, moved ? lamps : strip, work.closest('.panel, .ours'), ...inSight('[data-scene]'));
+    }
+  }
+
+  // The second half of a double click is not another press.
+  board.addEventListener('click', ({ target, detail }) => {
+    const button = target.closest('[data-press]');
+    if (button && detail < 2) answer(button);
+  });
+
+  // Nor is Enter held down: the next button would be pressed before it is read.
+  board.addEventListener('keydown', event => {
+    if (event.repeat && event.key === 'Enter') event.preventDefault();
+  });
+
+  board.addEventListener('change', ({ target }) => {
+    const problem = problems.find(({ tick }) => tick === target);
+    const others = visit.ticked.filter(other => other !== problem);
+    visit = { ...visit, ticked: target.checked ? [...others, problem] : others, message: '' };
+    draw();
+    heard.textContent = target.checked
+      ? stage.querySelector('.charges h3').textContent + ': ' + problem.code + ' ' + problem.name : '';
+  });
+
+  // In the story each scene's words stand before it. One step at a time, they all stand at the top.
+  strip.after(...stage.querySelectorAll('[data-scene]'));
+  nowSign.hidden = false;
+  draw();
+</script>
+
+<section class="why deep" aria-label="From the physician who designs Voluta">
   <div class="column">
     <blockquote>
       <p><b>Every extra click takes time from a patient.</b> Voluta is designed by a family physician who lives that
         workday, and wants to give the time back at a cost small practices can afford.</p>
     </blockquote>
-    <p class="price">No price is set yet.</p>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/img/people-night.svg">
+      <img src="/img/people.svg" width="900" height="586" loading="lazy"
+        alt="Drawing: a patient talks and her physician listens.">
+    </picture>
   </div>
 </section>
 
-<section class="exam-room rise" id="exam-room" aria-labelledby="exam-room-title">
-  <div class="column stop">
-    <p class="who">Medical assistant, then physician</p>
-    <h2 id="exam-room-title">The note starts in rooming.</h2>
-    <div class="tell">
-      <p>The medical assistant takes the chief complaint and can start the history. The physician’s note continues
-        it.</p>
-      <p>Only a physician, NP or PA signs.</p>
-      <p class="label installed">Installed</p>
-      <details class="more">
-        <summary><span>More about the note and orders</span></summary>
-        <ul>
-          <li>Chief complaint, history, review of systems and exam each have their own box. What you change in a box or
-            in the note shows in the other. Drafts are saved as you write and come back after a reload.</li>
-          <li>Orders wait in a cart for a physician, NP or PA to sign. Under a standing order or refill protocol that
-            a provider approved, a nurse can place the order first, for that provider to co-sign.</li>
-          <li>Before a prescription is signed, Voluta checks it for recorded allergies, duplicate medicines and a short
-            list of serious interactions. It is not a complete drug database, and medicines and vaccines given in the
-            office are not checked this way yet.</li>
-          <li>Prescriptions are printed. Voluta does not send them to a pharmacy yet.</li>
-        </ul>
-      </details>
-    </div>
-    <figure class="slip">
-      <p>Rooming, in the patient’s chart</p>
-      <picture>
-        <source media="(max-width: 43.75em)" srcset="/img/rooming-phone.webp" width="780" height="1520">
-        <source media="(max-width: 64em)" srcset="/img/rooming-tablet.webp" width="1668" height="1520">
-        <img src="/img/rooming.webp" width="2560" height="1360" loading="lazy" alt="Rooming, as a medical assistant
-          sees it. Chief complaint: “My morning sugars are up.” Diabetes, heart and kidney follow-up. Brief HPI:
-          morning sugars 160 to 200 at home. Under them, today’s vitals.">
-      </picture>
-      <figcaption>Pretend patient, Dec 24, 2026</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="scribe rise" aria-labelledby="scribe-title">
-  <div class="column stop">
-    <p class="who">Physician, with the AI scribe</p>
-    <h2 id="scribe-title">The AI’s words are <mark>tinted</mark> for a physician, NP or PA to review.</h2>
-    <div class="tell">
-      <p>The scribe records only after a tap on “Everyone agreed: start recording”. The recording goes to Google’s AI,
-        which drafts the note.</p>
-      <p class="nevers">It never signs a note, sends a message or places an order.</p>
-      <p>Voluta does not keep the recording; what Google may keep is being settled before any real patient.</p>
-      <p class="label testing">In testing</p>
-      <details class="more">
-        <summary><span>More about the scribe</span></summary>
-        <ul>
-          <li>The note says when everyone agreed, and who asked.</li>
-          <li>It drafts the history, review of systems, exam and each diagnosis’s plan from the visit conversation,
-            added to what you wrote. Voluta asks before the note is signed while any tint is left.</li>
-          <li>Orders said aloud wait in the orders cart, marked as added by the AI, for a physician, nurse
-            practitioner or physician assistant to sign. It never puts a controlled substance it recognizes
-            there.</li>
-          <li>No AI is perfect. The scribe is told to write only what was said, and a diagnosis not on the problem
-            list waits for you to choose its code or dismiss it. Everything it writes is a draft: check it against the
-            visit.</li>
-          <li>The AI is used with pretend patients only, until its terms for real patients are settled.</li>
-        </ul>
-      </details>
-    </div>
-    <figure class="slip">
-      <p>The same visit’s note</p>
-      <picture>
-        <source media="(max-width: 43.75em)" srcset="/img/note-phone.webp" width="780" height="1520">
-        <source media="(max-width: 64em)" srcset="/img/note-tablet.webp" width="1668" height="1520">
-        <img src="/img/note.webp" width="2560" height="1360" loading="lazy" alt="The visit note, with a line that
-          says: AI draft to check, History, and a button to mark it reviewed. In the history’s box the medical
-          assistant’s words come first, in plain text. The AI scribe’s words follow, tinted and underlined with
-          dashes, and fade at the foot of the box.">
-      </picture>
-      <figcaption>Pretend patient, Dec 24, 2026. The tinted words are sample text, not output from a
-        recording.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="afternoon rise" id="results" aria-labelledby="results-title">
-  <div class="column stop">
-    <p class="who">Physician</p>
-    <h2 id="results-title">Results wait in an inbox for a clinician to review.</h2>
-    <div class="tell">
-      <p>Tests overdue for a result are listed, too.</p>
-      <p>A critical result keeps coming back to the top of the screen until it is reviewed.</p>
-      <p class="label installed">Installed</p>
-      <p>No lab is connected yet: results are typed in, or scanned into the chart.</p>
-      <details class="more">
-        <summary><span>More about results and care due</span></summary>
-        <p>A lab test with no result is listed after 14 days, and an imaging study or other test after 30, sooner when
-          urgent, for up to a year.</p>
-        <p>There are lists of screenings, monitoring tests and visits due, for one patient or the whole practice, and
-          a prenatal due list by gestational age. The rules are simplified and must be checked by a clinician before
-          real use.</p>
-      </details>
-    </div>
-    <figure class="slip">
-      <p>Inbox, Results</p>
-      <picture>
-        <source media="(max-width: 43.75em)" srcset="/img/results-phone.webp" width="780" height="1520">
-        <source media="(max-width: 64em)" srcset="/img/results-tablet.webp" width="1668" height="1520">
-        <img src="/img/results.webp" width="2560" height="1360" loading="lazy" alt="The inbox, open on Results: 4
-          normal lab results are waiting. The first is a pretend patient’s TSH, marked Normal, with its reference
-          range, who ordered it and buttons for what to do next.">
-      </picture>
-      <figcaption>Pretend patients, Dec 24, 2026</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="back-office" id="back-office" aria-labelledby="back-office-title">
-  <div class="column stop">
-    <p class="who">Front desk and biller</p>
-    <h2 id="back-office-title">Charges are checked before any claim.</h2>
-    <div class="tell">
-      <p>Fixed rules suggest the visit level for a physician, NP or PA to confirm, and flag missing or mismatched
-        codes. Payments, statements and payment plans are recorded.</p>
-      <p class="label installed">Installed</p>
-    </div>
-    <p class="beside">No claim is sent to a payer yet.</p>
-  </div>
-  <picture class="scene">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-arch-phone-night.svg" width="725" height="1000">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-arch-night.svg">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-arch-phone.svg" width="725" height="1000">
-    <img src="/img/coast-arch.svg" width="1600" height="1000" loading="lazy" alt="">
-  </picture>
-</section>
-
-<section class="sundown deep" aria-labelledby="logs-title">
-  <div class="column stop">
-    <p class="who">Office manager</p>
-    <h2 id="logs-title">The office’s logs are kept in the same system as the charts.</h2>
-    <ul class="logs wide" role="list">
-      <li>Safety checks</li>
-      <li>Sharps injuries</li>
-      <li>Vaccine temperatures</li>
-      <li>CLIA-waived tests</li>
-      <li>Staff training</li>
-      <li>Security risk assessment</li>
-    </ul>
-    <div class="tell wide">
-      <p class="label installed">Installed</p>
-      <details class="more">
-        <summary><span>More about the logs</span></summary>
-        <ul>
-          <li>Safety checks: fire extinguishers, the AED, the eyewash station, the emergency kit and others, each on its
-            own schedule.</li>
-          <li>Sharps injuries: a log of each exposure with the follow-up owed. An entry made after the 14 working days
-            allowed is marked late.</li>
-          <li>Vaccine temperatures: a reading out of range puts the affected lots on hold, with the CDC’s storage and
-            handling steps, and a reminder to report Vaccines for Children (VFC) doses in myCAvax, the state’s
-            site.</li>
-          <li>CLIA-waived tests: the kits on hand for in-office tests, and the quality control run on them.</li>
-          <li>Voluta is not affiliated with, approved by or endorsed by the CDC, the California Department of Public
-            Health, Cal/OSHA or any other government agency. Law and program names show what each feature is built to
-            help a practice follow.</li>
-        </ul>
-      </details>
-    </div>
-  </div>
-  <picture class="scene">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-pier-phone-night.svg" width="780" height="900">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-pier-night.svg">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-pier-phone.svg" width="780" height="900">
-    <img src="/img/coast-pier.svg" width="1600" height="900" loading="lazy" alt="">
-  </picture>
-</section>
-
-<section class="evening deep" id="security" aria-labelledby="security-title">
-  <div class="column stop">
-    <p class="who">Physician</p>
-    <h2 id="security-title">The last note is signed.</h2>
-    <p class="lead wide">How the records are protected:</p>
-    <ul class="facts wide" role="list">
-      <li><h3>Nightly backups</h3> Encrypted, with a restore test.</li>
-      <li><h3>A sealed audit log</h3> Who opened or saved each chart, and when.</li>
-      <li><h3>Two-step sign-in</h3> A code as well as a password.</li>
-      <li><h3>Charts by role</h3> The front desk, for example, is sent no visit notes. Still being
-        completed.</li>
-    </ul>
-    <div class="tell wide">
-      <p class="label installed">Installed</p>
-      <p>An outside penetration test and an attorney’s review come before any real patient.</p>
-      <details class="more">
-        <summary><span>More about security</span></summary>
-        <ul>
-          <li>Records are encrypted with <span class="whole">AES-256</span>. In Voluta’s cloud setup, the key is
-            kept in Google’s Secret Manager, never on the disk with the data.</li>
-          <li>The audit log is sealed with a key, and the seal can be checked against copies kept off the server.</li>
-          <li>After several wrong passwords each new try has to wait longer, and the screen lock is enforced by the
-            server. An earlier version of Voluta can be put back.</li>
-          <li>There are nine staff roles, and the server chooses which parts of a chart each one is sent: the front
-            desk, for example, is sent no visit notes and no medication list. This is still being completed, before
-            any real patient.</li>
-          <li>An unsigned note’s words go to the clinical team only. A restricted chart opens for others only with
-            their password and a reason, and each opening is recorded.</li>
-          <li>Reproductive and gender-affirming care is held apart from the front desk, the call center, the referral
-            coordinator and the office manager when Voluta recognizes its words or codes, or a clinician ticks
-            Protected care. Referrals and authorizations still get done, from a line that does not name the care.
-            Billers receive the signed visit, for billing. No list of words catches everything, so more protection is
-            being built before any real patient.</li>
-          <li>We test Voluta’s security ourselves and fix what we find, the most serious first. The outside penetration
-            test, by people who did not build Voluta, is still to come.</li>
-        </ul>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- A part's label stands here and at its stop above: change both. -->
-<section class="shore deep" id="built" aria-labelledby="built-title">
+<section class="today rise" aria-labelledby="today-title">
   <div class="column">
-    <h2 id="built-title">What is built, and what is not yet.</h2>
-  </div>
-  <picture class="band-edge">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-shore-phone-night.svg#dune" width="780" height="90">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-shore-night.svg#dune">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-shore-phone.svg#dune" width="780" height="90">
-    <img src="/img/coast-shore.svg#dune" width="1600" height="90" loading="lazy" alt="">
-  </picture>
-  <div class="dry">
-    <div class="column">
-      <h3 class="label installed">Installed</h3>
-      <ul class="parts" role="list">
-        <li>Scheduling, check-in, rooming</li>
-        <li>The visit note</li>
-        <li>Orders, standing orders, refill protocols</li>
-        <li>Results inbox</li>
-        <li>Huddle, care due, patient recalls</li>
-        <li>Prenatal care, wellness visits, care management</li>
-        <li>Patient portal</li>
-        <li>Statements and payment plans</li>
-        <li>The office’s logs</li>
-        <li>Backups, audit log, two-step sign-in</li>
-      </ul>
-    </div>
-  </div>
-  <picture class="band-edge">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-shore-phone-night.svg#break" width="780" height="344">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-shore-night.svg#break">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-shore-phone.svg#break" width="780" height="344">
-    <img class="break" src="/img/coast-shore.svg#break" width="1600" height="328" loading="lazy" alt="">
-  </picture>
-  <div class="surf">
-    <div class="column">
-      <h3 class="label testing">In testing</h3>
-      <ul class="parts" role="list">
-        <li>AI scribe, and orders said aloud</li>
-        <li>Dictation</li>
-        <li>Staff messages and tasks</li>
-        <li>Electronic lab results</li>
-        <li>AI-suggested billing codes (<span class="whole">ICD-10</span>, E/M)</li>
-        <li>Text recognition on scanned pages</li>
-      </ul>
-    </div>
-  </div>
-  <picture class="band-edge">
-    <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
-      srcset="/img/coast-shore-phone-night.svg#waterline" width="780" height="140">
-    <source media="(prefers-color-scheme: dark)" srcset="/img/coast-shore-night.svg#waterline">
-    <source media="(max-width: 43.75em)" srcset="/img/coast-shore-phone.svg#waterline" width="780" height="140">
-    <img class="waterline" src="/img/coast-shore.svg#waterline" width="1600" height="140" loading="lazy" alt="">
-  </picture>
-  <div class="under">
-    <div class="column">
-      <h3 class="label">Planned</h3>
-      <ul class="parts" role="list">
-        <li>Electronic prescribing</li>
-        <li>Pregnancy, kidney and dose checks</li>
-        <li>Claims to payers</li>
-        <li>Electronic lab orders</li>
-        <li>Link to California’s immunization registry</li>
-        <li>Time clock and supply inventory</li>
-      </ul>
-      <h3>Not in Voluta today</h3>
-      <ul class="parts" role="list">
-        <li>Real patients</li>
-        <li>A pharmacy, lab, payer or registry connection</li>
-        <li>Texting, faxing or video calls</li>
-        <li>Payroll, which is not planned</li>
-      </ul>
-    </div>
+    <h2 id="today-title">Also in Voluta today</h2>
+    <dl class="parts">
+      <div><dt>Front desk</dt><dd>Scheduling, patient recalls, the patient portal</dd></div>
+      <div><dt>Exam room</dt><dd>Orders, wellness visits, procedures</dd></div>
+      <div><dt>Results</dt><dd>Typed in or scanned, for a clinician to review</dd></div>
+      <div><dt>Back office</dt><dd>Statements, payment plans, the office’s logs, nightly backups</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="questions deep" id="questions" aria-labelledby="questions-title">
+<section class="screens" id="screens" aria-labelledby="screens-title">
   <div class="column">
-    <h2 id="questions-title">Five questions</h2>
-    <div>
-      <details>
-        <summary><span>Is Voluta in use?</span></summary>
-        <p>No. It is in development, and it is used with pretend patients only. There is no date yet for
-          use with real patients.</p>
-      </details>
-      <details>
-        <summary><span>Is it certified?</span></summary>
-        <p>No. Voluta is not certified under the federal health IT certification program (ONC).</p>
-      </details>
-      <details>
-        <summary><span>What does it cost?</span></summary>
-        <p>No price is set yet. The aim is a cost small practices can afford.</p>
-      </details>
-      <details>
-        <summary><span>Who makes it?</span></summary>
-        <p>Voluta Health. A family physician designs it and decides what goes into it.</p>
-      </details>
-      <details>
-        <summary><span>What does the AI do?</span></summary>
-        <p>It drafts parts of the visit note, and orders said aloud, for a physician, NP or PA to review. It
-          writes out dictation. When asked, it suggests billing codes (<span class="whole">ICD-10</span> and E/M) and
-          answers questions about using Voluta. It never signs a note, sends a message or places an order. It is in
-          testing, with pretend patients only.</p>
-      </details>
-    </div>
+    <h2 id="screens-title">See the real screens</h2>
+    <details open>
+      <summary><span>This morning’s schedule</span></summary>
+      <figure class="slip">
+        <picture>
+          <source media="(max-width: 43.75em)" srcset="/img/schedule-phone.webp" width="780" height="1520">
+          <source media="(max-width: 64em)" srcset="/img/schedule-tablet.webp" width="1668" height="1520">
+          <img src="/img/schedule.webp" width="2560" height="1360" loading="lazy" alt="Voluta’s schedule on Thursday
+            morning, December 24. Each visit has its time, a pretend patient, the kind of visit and where it stands:
+            the first is in rooming, the second checked in, the third arrived. A strip above says: Practice mode.
+            Pretend patients only.">
+        </picture>
+        <figcaption>Pretend patients</figcaption>
+      </figure>
+    </details>
+    <details>
+      <summary><span>Rooming, in the patient’s chart</span></summary>
+      <figure class="slip">
+        <picture>
+          <source media="(max-width: 43.75em)" srcset="/img/rooming-phone.webp" width="780" height="1520">
+          <source media="(max-width: 64em)" srcset="/img/rooming-tablet.webp" width="1668" height="1520">
+          <img src="/img/rooming.webp" width="2560" height="1360" loading="lazy" alt="Rooming, as a medical assistant
+            sees it. Chief complaint: “My morning sugars are up.” Diabetes, heart and kidney follow-up. Brief HPI:
+            morning sugars 160 to 200 at home. Missed evening metformin while traveling. Under them, today’s
+            vitals.">
+        </picture>
+        <figcaption>Pretend patient</figcaption>
+      </figure>
+    </details>
+    <details>
+      <summary><span>The note, with an AI draft</span></summary>
+      <figure class="slip">
+        <picture>
+          <source media="(max-width: 43.75em)" srcset="/img/note-phone.webp" width="780" height="1520">
+          <source media="(max-width: 64em)" srcset="/img/note-tablet.webp" width="1668" height="1520">
+          <img src="/img/note.webp" width="2560" height="1360" loading="lazy" alt="The visit note, with a line that
+            says: AI draft to check, History, and a button to mark it reviewed. In the history’s box the medical
+            assistant’s words come first, in plain text. The AI scribe’s words follow, tinted and underlined with
+            dashes.">
+        </picture>
+        <figcaption>Pretend patient. The tinted words are the AI’s: sample text, not output from a
+          recording.</figcaption>
+      </figure>
+    </details>
+    <p>An AI scribe is in testing, with pretend patients only.</p>
   </div>
 </section>
 
 <section class="pilot rise deep" id="pilot" aria-labelledby="pilot-title">
   <div class="column">
     <div class="ask">
-      <h2 id="pilot-title">Join the pilot list</h2>
-      <p class="lead">We are looking for a few California primary care practices to help shape Voluta. It is used with
-        pretend patients only. Joining means we write to you about the pilot.</p>
-      <p>Use the form, or write to <a href="mailto:support@volutahealth.com">support@volutahealth.com</a>.</p>
+      <h2 id="pilot-title">Tell us about your practice.</h2>
+      <p>Voluta is in development. It doesn’t send prescriptions, lab orders or claims electronically yet. Inquire
+        within for details.</p>
+      <p>We are looking for a few California primary care practices to help shape Voluta. Join the pilot list, and we
+        write to you about the pilot.</p>
     </div>
     <form class="form" id="pilot-form" novalidate>
       <noscript><p class="note">With JavaScript off, this form writes no email: write to support@volutahealth.com
@@ -1369,9 +1329,26 @@
         name="message" maxlength="600"></textarea></label>
       <p class="note">This writes an email in your own email app. Nothing is sent until you press Send there. No
         patient information, please. You can leave the list at any time. <a href="#privacy">Privacy</a></p>
-      <button class="button" type="submit">Write the email</button>
+      <div class="send">
+        <button class="button" type="submit">Write the email</button>
+        <p>or write to <a href="mailto:support@volutahealth.com">support@volutahealth.com</a></p>
+      </div>
       <p class="note" id="written" role="status"></p>
     </form>
+    <div class="answers">
+      <div>
+        <h3>Is it in use?</h3>
+        <p>Not yet. We use it with pretend patients only, and no date is set for real ones.</p>
+      </div>
+      <div>
+        <h3>What will it cost?</h3>
+        <p>No price is set yet. The aim is a cost small practices can afford. Nobody is asked for money.</p>
+      </div>
+      <div>
+        <h3>Is it certified?</h3>
+        <p>No. Voluta is not certified under the federal health IT certification program (ONC).</p>
+      </div>
+    </div>
   </div>
   <picture class="scene">
     <source media="(prefers-color-scheme: dark) and (max-width: 43.75em)"
@@ -1388,7 +1365,7 @@
   <div class="column">
     <article id="accessibility" aria-labelledby="accessibility-title">
       <h2 id="accessibility-title">Accessibility</h2>
-      <p class="dated">Last checked: December 24, 2026</p>
+      <p class="dated">Last checked: December 28, 2026</p>
       <p>We want everyone to be able to use this site, including people who use a screen reader, a keyboard alone,
         magnification or voice control. We design it to the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA,
         published by the W3C, and test it as described here.</p>
@@ -1402,15 +1379,18 @@
         <li>One thing moves on its own: each time the page opens, a small green serpent crawls under our name and curls
           up as the green arm of the V, in about four seconds. If your device asks for less motion, it stays away.
           With JavaScript on, a press on our name always brings it out. Nothing flashes, and nothing plays a sound.</li>
-        <li>Every picture of Voluta has a text description of what it shows. The drawings of the coast, and the serpent,
-          are decoration, and are hidden from screen readers.</li>
-        <li>Each “More about” line, and each question, opens with a press, by mouse, touch or keyboard.</li>
+        <li>In the pretend visit, each press brings you what comes next, and tells a screen reader what is new. A light
+          and a line of text fade in, unless your device asks for less motion.</li>
+        <li>Every picture of Voluta, and the drawing of two people, has a text description. The other drawings, and the
+          serpent, are decoration, and are hidden from screen readers.</li>
+        <li>Each real screen opens and closes with a press on its name, by mouse, touch or keyboard.</li>
       </ul>
       <h3>Known limits</h3>
       <ul>
-        <li>We have not yet tested the page in Safari itself, or with a screen reader, such as VoiceOver or NVDA.</li>
-        <li>With JavaScript off, every section, picture and address still shows, but the pilot form does not work.
-          Write to us instead.</li>
+        <li>We have not yet tested the page on a real phone, in Safari itself, or with a screen reader, such as
+          VoiceOver or NVDA.</li>
+        <li>With JavaScript off, the pretend visit stands written out whole, and every section, picture and address
+          still shows, but the pilot form does not work. Write to us instead.</li>
       </ul>
       <h3>Found a problem?</h3>
       <p>Write to <a href="mailto:support@volutahealth.com">support@volutahealth.com</a>, and tell us which part of
@@ -1419,7 +1399,7 @@
     </article>
     <article id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
-      <p class="dated">Effective December 24, 2026</p>
+      <p class="dated">Effective December 28, 2026</p>
       <p>This notice covers this website, volutahealth.com, only. It does not cover the Voluta record system or its
         patient portal.</p>
       <h3>What this site does not do</h3>
@@ -1429,6 +1409,7 @@
         <li>It has no analytics, ads, tracking pixels, chat or social media widgets, and it loads nothing from other
           sites, its font included. We do not track you over time or across other sites.</li>
         <li>It never uses your microphone or camera.</li>
+        <li>What you press in the pretend visit stays on your screen. It is sent nowhere and kept nowhere.</li>
       </ul>
       <h3>Who else receives information when you visit</h3>
       <ul>
@@ -1472,14 +1453,13 @@
 
 <footer class="deep">
   <div class="column">
-    <p>Voluta is in development and is not yet used with real patients.</p>
-    <p>Screens captured Dec 24, 2026 from a test build of the version installed that day. Where they show the AI’s
+    <p>Screens captured Dec 28, 2026 from a test build of the version installed that day. Where they show the AI’s
       words, those are sample text written for the pictures, not output from a recording.</p>
     <nav aria-label="Foot of the page">
       <a href="#main">Back to the top</a>
-      <a href="#day">The day</a>
-      <a href="#built">What is built</a>
-      <a href="#questions">Questions</a>
+      <a href="#visit">Try a visit</a>
+      <a href="#screens">The real screens</a>
+      <a href="#pilot">Write to us</a>
       <a href="#accessibility">Accessibility</a>
       <a href="#privacy">Privacy</a>
     </nav>
@@ -1488,13 +1468,7 @@
 </footer>
 
 <script>
-  // In a narrow window the list of places lies over the page, so it goes once a place is chosen.
-  const menu = document.getElementById('menu');
-  menu.addEventListener('click', event => {
-    if (event.target.closest('a')) menu.hidePopover?.();
-  });
-
-  // At the very top the bar has no ground of its own, so that the whole sky is seen, its clouds and stars too.
+  // At the very top the bar has no ground of its own, so that the whole sky is seen.
   const bar = document.querySelector('.top');
   const showGround = () => bar.classList.toggle('at-rest', scrollY <= 0);
   addEventListener('scroll', showGround, { passive: true });
@@ -1582,18 +1556,18 @@
     // The choice is read again as it stands: a browser may have put it back without telling the page.
     Object.keys(wrongWith).forEach(name => say(name, outside() ? '' : wrongWith[name]()));
     showRoleNote();
-    if (outside()) {
-      goTo('role', roleNote);
-      return;
-    }
+    if (outside()) return goTo('role', roleNote);
     const first = Object.keys(wrongWith).find(name => wrongWith[name]());
-    if (first) {
-      goTo(first, document.getElementById(first + '-wrong'));
-      return;
-    }
+    if (first) return goTo(first, document.getElementById(first + '-wrong'));
     location.href = mailLink();
     written.textContent = 'Your email app should open with the message ready. Press Send there. '
       + 'If nothing opened, write to ' + address + '.';
+    written.scrollIntoView({ block: 'nearest' });
+  });
+
+  // The second half of a double click would write a second email.
+  form.querySelector('.send .button').addEventListener('click', event => {
+    if (event.detail > 1) event.preventDefault();
   });
 
   // A field's words go as soon as it is touched again. The note about roles follows the choice, also when the

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 0 780 1000" width="780" height="1000">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 0 780 1000" width="780" height="1000"
+  preserveAspectRatio="xMidYMid slice">
   <!-- Day and night are two files with the same shapes: only the colors, sun, moon and stars differ. Change both, and
        the -phone cuts. -->
   <!-- The day is over: the clinic on its hill, its seven windows lit. -->
