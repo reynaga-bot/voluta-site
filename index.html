@@ -9,9 +9,9 @@
      print(t,'sha256-'+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode())
      for t in ('style','script') for m in re.findall('<'+t+'>(.*?)</'+t+'>',h,re.S)]" -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';
-  script-src 'sha256-GYNIjegEtr+t9Cn7PjRff7GJxLx1IdQNGk4xSuQmYdM='
+  script-src 'sha256-S4fbcdH6nSza8V01n/8Ct0hARoClU8VPaZt5VRJnvpo='
     'sha256-EGFBYGdA5ityiW4AmegYJyhvHzk64zbHx1AxLl7mpwQ=';
-  style-src 'sha256-uv9EqODu9adVTIOyGOAsbYkkB6FeOPuhkAw5HlnhUpM=';
+  style-src 'sha256-GiEoGcSS9fZGYFg2twDSBdaaRTqLh0GzfiqsP7zHdL8=';
   font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';
   require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -463,7 +463,7 @@
   }
   .visit {
     overflow: hidden; border-radius: var(--round); background: var(--v-bg); box-shadow: var(--slip-shadow);
-    font-size: var(--type-window); line-height: 1.45; overflow-wrap: anywhere;
+    font-size: var(--type-window); line-height: 1.45; overflow-wrap: anywhere; --arrow-room: 58px;
   }
   /* seen only where the device sets its own high-contrast colors, which leave out grounds and shadows */
   .visit, .aside, .message, .paper { outline: 1px solid transparent; }
@@ -503,17 +503,17 @@
   .complete { background: var(--v-good-soft); color: var(--v-good); }
   .message { margin: 8px; padding: 10px 14px; border-radius: 6px; background: var(--v-ink); color: var(--v-bg); }
   .visit button {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; min-height: 48px; padding: 8px 20px;
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: calc(100% - var(--arrow-room)); min-height: 48px; padding: 8px 20px;
     border: 1px solid transparent; border-radius: 6px; background: var(--v-accent); color: var(--v-accent-ink);
     font: inherit; font-weight: 600; cursor: pointer;
   }
-  .visit > button { width: calc(100% - 16px); margin: 8px; }
+  .visit > button { width: calc(100% - 16px - var(--arrow-room)); margin: 8px; }
   /* what a press brings to the screen's edge keeps room for its ring, and our words for the strip over them */
   .visit :is(button, .rooms, [data-work]) { scroll-margin-block: var(--near); }
   .visit [data-scene] { scroll-margin-top: var(--far); }
   .visit .refresh { border: 1.5px solid var(--v-accent); background: var(--v-accent-soft); color: var(--v-accent); }
-  .refresh svg {
+  .refresh > svg {
     width: 1.35em; height: 1.35em;
     fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
   }
@@ -523,11 +523,25 @@
     text-decoration: underline; text-underline-offset: .2em;
   }
 
+  /* THE ARROW beside what to press next is ours, not Voluta's: one line in the green of our name, its tail curled as
+     the V's arm is. It lies on the button, lets a press through to it, and is drawn past its side, in room that every
+     button keeps: nothing is covered, and nothing jumps as it goes from one to the next. To a tick it comes from
+     above, a little smaller. */
+  .arrow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .arrow svg {
+    position: absolute; left: calc(100% + 7px); top: calc(50% - 28px); width: 50px; height: 44px; pointer-events: auto;
+    fill: none; stroke: var(--emblem-green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 130;
+  }
+  .ticks { padding-top: 30px; }
+  .ticks .arrow { inset: auto; align-self: center; width: 24px; height: 24px; border-radius: 3px; }
+  .ticks svg { left: -9px; top: -44px; transform: rotate(-90deg) scale(.8, -.8); }
+
   /* large letters give each part a line of its own */
   .patient { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
   .patient > * { flex: 1 1 10rem; }
   .patient > :is(.mono, .sub) { flex: 0 0 4.75rem; }
-  .patient button { flex-basis: 100%; margin-top: 10px; }
+  .patient button { flex: 0 0 calc(100% - var(--arrow-room)); margin-top: 10px; }
   /* on a phone the strip and the sign have said the rest */
   @media (max-width: 43.75em) { .with { display: none; } }
   .boxes { display: grid; gap: var(--near); }
@@ -540,7 +554,7 @@
   .panel li + li { border-top: 1px solid var(--v-line); }
   .ticked li { padding-block: 8px; }
   .ticks label {
-    display: grid; grid-template-columns: auto 1fr; gap: var(--near); align-items: center;
+    position: relative; display: grid; grid-template-columns: auto 1fr; gap: var(--near); align-items: center;
     min-height: 48px; padding-block: 8px;
   }
   .ticks input { width: 24px; height: 24px; margin: 0; accent-color: var(--v-accent); }
@@ -692,9 +706,9 @@
     .lamps { left: 50%; top: 39.806%; width: 51.25%; }
     .stage { min-height: 22.5vw; margin-top: -22.5%; }
     .visit button { width: fit-content; }
-    .patient { display: grid; grid-template-columns: auto minmax(6em, 1fr) auto; }
+    .patient { display: grid; grid-template-columns: auto minmax(4.5em, 1fr) auto; }
     .patient .sub { grid-area: 2 / 2; }
-    .patient button { grid-area: 1 / 3 / span 2; align-self: center; margin-top: 0; }
+    .patient button { grid-area: 1 / 3 / span 2; align-self: center; margin: 0 48px 0 0; }
     .where { grid-column: 2 / -1; }
     .where p { text-wrap: wrap; } /* "just now" stays beside the room, and the sign goes under it */
     .boxes { grid-template-columns: 1fr 1fr; }
@@ -736,6 +750,15 @@
     .lamps g { transition: opacity .4s; }
     .paper li { animation: written .2s; }
     @keyframes written { from { opacity: 0; } }
+  }
+  /* The arrow draws itself once, and what it points at glows twice, softly; as the page opens, when the serpent is up.
+     Paper is not left out here, or they would begin again when it is done. */
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow { --wait: .1s; animation: glow 1.6s var(--wait); }
+    .opening { --wait: 3.3s; }
+    .arrow path { animation: drawn .6s var(--wait) backwards; }
+    @keyframes drawn { from { stroke-dashoffset: 134; } }
+    @keyframes glow { 25%, 75% { box-shadow: 0 0 14px 5px var(--window); } 50% { box-shadow: none; } }
   }
 
   /* PAPER, AND A READER'S OWN HIGH CONTRAST: the coast goes, the words, the people and the real screens stay. */
@@ -901,7 +924,11 @@
             class="whole">· just now</span></span> <span class="pill with-physician">With physician</span></p>
           <p data-at="billing done" hidden>Left <span class="pill complete">Visit complete</span></p>
         </div>
-        <button type="button" data-press="next" data-at="arrived" data-work hidden>Mark checked in</button>
+        <button type="button" data-press="next" data-at="arrived" data-work hidden>Mark checked in<span
+          class="arrow opening"><svg viewBox="0 0 50 44" aria-hidden="true">
+            <path d="M33.5 22.8A5 5 0 0 1 28.7 17.8A8.3 8.3 0 0 1 37 9.5A10.2 10.2 0 0 1 47.2 19.7A12.6 12.6 0 0 1 34.6
+              32.3C24.5 33.3 14 32.4 4 29.6L13 23.6 4 29.6 10.8 38.2"/>
+          </svg></span></button>
         <button type="button" data-press="next" data-at="ready" data-work hidden>Start note</button>
       </div>
 
@@ -1068,13 +1095,18 @@
   const plans = stage.querySelector('[data-plans]');
   const [addedLine, takenLine] = stage.querySelectorAll('[data-message=refreshed] > span');
   const heard = stage.querySelector('[role=status]');
+  const arrow = stage.querySelector('.arrow');
   const tickPattern = document.getElementById('tick-line');
   const tickedPattern = document.getElementById('ticked-line');
 
   // Paper gets the visit as the page has it written, whole and in its order, not the one step the screen is at.
   const story = stage.cloneNode(true);
   addEventListener('beforeprint', () => stage.replaceWith(story));
-  addEventListener('afterprint', () => story.replaceWith(stage));
+  addEventListener('afterprint', () => {
+    story.replaceWith(stage);
+    // or the arrow and the paper's lines would come a second time
+    for (const move of stage.getAnimations({ subtree: true })) move.cancel();
+  });
 
   // A line about a problem, made from its pattern in the page.
   function lineOf(pattern, { name, code }) {
@@ -1150,9 +1182,23 @@
     for (const list of stage.querySelectorAll('.ticked')) list.replaceChildren(...ticked.map(lineOfTicked));
     for (const { plan } of inNote) plan.parentElement.append(plan);
     plans.hidden = step !== 'note' || !inNote.length;
+
+    // in a new place the arrow draws itself again; at the end there is none, and it is gone with the last button
+    const next = nextPress();
+    if (next && next !== arrow.parentElement) {
+      arrow.classList.remove('opening');
+      next.append(arrow);
+    }
   }
 
   const inSight = parts => [...stage.querySelectorAll(parts)].filter(part => !part.closest('[hidden]'));
+
+  // What most people press next. In the note: a first tick, then Refresh until the note matches the ticks, then Sign.
+  function nextPress() {
+    if (visit.step !== 'note') return inSight('button[data-work]')[0];
+    if (!visit.ticked.length) return problems[0].tick.parentElement;
+    return stage.querySelector(answers.refresh().message === 'matches' ? '.sign' : '.refresh');
+  }
 
   // Brings these parts into sight, each by the shortest way and the work last, so that it is the one surely seen; and
   // puts the reader's hand on it.
@@ -1376,13 +1422,16 @@
         (<span class="whole">axe-core</span>). No outside audit has been done.</p>
       <h3>What to expect</h3>
       <ul>
-        <li>One thing moves on its own: each time the page opens, a small green serpent crawls under our name and curls
-          up as the green arm of the V, in about four seconds. If your device asks for less motion, it stays away.
-          With JavaScript on, a press on our name always brings it out. Nothing flashes, and nothing plays a sound.</li>
-        <li>In the pretend visit, each press brings you what comes next, and tells a screen reader what is new. A light
-          and a line of text fade in, unless your device asks for less motion.</li>
-        <li>Every picture of Voluta, and the drawing of two people, has a text description. The other drawings, and the
-          serpent, are decoration, and are hidden from screen readers.</li>
+        <li>Two things move on their own, within five seconds of the page opening: a small green serpent crawls under
+          our name and curls up as the green arm of the V, then an arrow draws itself beside the pretend visit’s first
+          button, which glows softly twice. If your device asks for less motion, the serpent stays away and the arrow
+          stands still. With JavaScript on, a press on our name always brings the serpent out. Nothing flashes, and
+          nothing plays a sound.</li>
+        <li>In the pretend visit, each press brings you what comes next, and tells a screen reader what is new. The
+          arrow draws itself beside what to press next, and a light and a line of text fade in, unless your device asks
+          for less motion.</li>
+        <li>Every picture of Voluta, and the drawing of two people, has a text description. The other drawings, the
+          serpent and the arrow are decoration, and are hidden from screen readers.</li>
         <li>Each real screen opens and closes with a press on its name, by mouse, touch or keyboard.</li>
       </ul>
       <h3>Known limits</h3>
